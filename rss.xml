@@ -1,0 +1,397 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Christopher Jellen — Technical Essays</title>
+    <link>https://cjellen.com/posts</link>
+    <description>Portfolio, publications, and technical essays of Christopher Jellen: Machine Learning Research, Systems Engineering, and Security Automation.</description>
+    <language>en-us</language>
+    <atom:link href="https://cjellen.com/rss.xml" rel="self" type="application/rss+xml"/>
+    <item>
+      <title>Pointwise i.i.d. Prototype Trees and Streaming Exemplar Projection in Flax NNX</title>
+      <link>https://cjellen.com/posts/pointwise-iid-routing-and-exemplar-projection-flax-nnx</link>
+      <guid isPermaLink="true">https://cjellen.com/posts/pointwise-iid-routing-and-exemplar-projection-flax-nnx</guid>
+      <pubDate>Sun, 15 Nov 2026 12:00:00 GMT</pubDate>
+      <atom:updated>2026-12-25T12:00:00Z</atom:updated>
+      <description>Eliminating batch-coupled Sinkhorn inference, background norm singularities, and off-manifold latent drift in differentiable prototype decision trees with JAX and Flax NNX.</description>
+      <category>jax</category>
+      <category>machine-learning</category>
+      <category>deep-learning</category>
+      <category>computer-vision</category>
+      <category>python</category>
+    </item>
+    <item>
+      <title>Async Station Concurrency and a Zero-Pandas Core in the NDBC API</title>
+      <link>https://cjellen.com/posts/async-concurrency-and-lightweight-polars-ndbc-api</link>
+      <guid isPermaLink="true">https://cjellen.com/posts/async-concurrency-and-lightweight-polars-ndbc-api</guid>
+      <pubDate>Sun, 26 Jul 2026 12:00:00 GMT</pubDate>
+      <atom:updated>2026-12-25T12:00:00Z</atom:updated>
+      <description>Refactoring ndbc-api around bounded aiohttp station concurrency, per-station cache locks, and a pure-Python list-of-dicts parser core with native Polars support.</description>
+      <category>python</category>
+      <category>open-source</category>
+      <category>noaa</category>
+      <category>oceanography</category>
+    </item>
+    <item>
+      <title>Vertical Optical Turbulence Tomography and Integrated Wavefront Metrics at Paranal</title>
+      <link>https://cjellen.com/posts/optical-turbulence-tomography-integrated-metrics-paranal</link>
+      <guid isPermaLink="true">https://cjellen.com/posts/optical-turbulence-tomography-integrated-metrics-paranal</guid>
+      <pubDate>Mon, 29 Dec 2025 12:00:00 GMT</pubDate>
+      <atom:updated>2026-12-25T12:00:00Z</atom:updated>
+      <description>Resolving the ESO MASS layer-integral versus volumetric Cn2 dimensional trap, enforcing causal backward stream alignment across 2.25M Paranal epochs, and training with differentiable adaptive-optics moment losses.</description>
+      <category>optics</category>
+      <category>turbulence</category>
+      <category>benchmarks</category>
+      <category>python</category>
+    </item>
+    <item>
+      <title>Preventing Prototype Collapse in Differentiable Routing Trees with Custom VJPs</title>
+      <link>https://cjellen.com/posts/prototype-collapse-and-custom-vjp-routing-jax</link>
+      <guid isPermaLink="true">https://cjellen.com/posts/prototype-collapse-and-custom-vjp-routing-jax</guid>
+      <pubDate>Sun, 30 Nov 2025 12:00:00 GMT</pubDate>
+      <atom:updated>2026-12-25T12:00:00Z</atom:updated>
+      <description>Implementing array-indexed binary tree PyTrees and custom-VJP straight-through Softmax and Sinkhorn optimal-transport routing gates in JAX to prevent prototype collapse.</description>
+      <category>jax</category>
+      <category>deep-learning</category>
+      <category>machine-learning</category>
+      <category>python</category>
+    </item>
+    <item>
+      <title>Resilient HTML Parsers Against Upstream Schema Drift</title>
+      <link>https://cjellen.com/posts/resilient-html-parsers-upstream-schema-drift</link>
+      <guid isPermaLink="true">https://cjellen.com/posts/resilient-html-parsers-upstream-schema-drift</guid>
+      <pubDate>Tue, 28 Oct 2025 12:00:00 GMT</pubDate>
+      <atom:updated>2026-12-25T12:00:00Z</atom:updated>
+      <description>Fixing upstream NDBC station HTML redesign breakage in ndbc-api by anchoring BeautifulSoup selectors on stable data URLs rather than page layout.</description>
+      <category>python</category>
+      <category>pytest</category>
+      <category>noaa</category>
+      <category>open-source</category>
+    </item>
+    <item>
+      <title>Ingesting Gridded High-Frequency Radar Surface Currents in the NDBC API</title>
+      <link>https://cjellen.com/posts/high-frequency-radar-surface-currents-ndbc-api</link>
+      <guid isPermaLink="true">https://cjellen.com/posts/high-frequency-radar-surface-currents-ndbc-api</guid>
+      <pubDate>Mon, 09 Jun 2025 12:00:00 GMT</pubDate>
+      <atom:updated>2026-12-25T12:00:00Z</atom:updated>
+      <description>Extending ndbc-api&apos;s OPeNDAP pipeline to assemble hourly High-Frequency Radar surface current NetCDF grids into unified xarray Datasets.</description>
+      <category>python</category>
+      <category>noaa</category>
+      <category>oceanography</category>
+      <category>open-source</category>
+    </item>
+    <item>
+      <title>Packaging Pure-Python Scientific Libraries for Conda-Forge</title>
+      <link>https://cjellen.com/posts/packaging-ndbc-api-for-conda-forge</link>
+      <guid isPermaLink="true">https://cjellen.com/posts/packaging-ndbc-api-for-conda-forge</guid>
+      <pubDate>Sat, 18 Jan 2025 12:00:00 GMT</pubDate>
+      <atom:updated>2026-12-25T12:00:00Z</atom:updated>
+      <description>Lessons learned publishing ndbc-api to conda-forge as a noarch Poetry package, from isolated host build environments to automated feedstock maintenance.</description>
+      <category>python</category>
+      <category>packaging</category>
+      <category>open-source</category>
+      <category>conda</category>
+    </item>
+    <item>
+      <title>Consolidating Explore GitHub into a Single Container on Fly.io</title>
+      <link>https://cjellen.com/posts/consolidating-explore-github-onto-fly-io</link>
+      <guid isPermaLink="true">https://cjellen.com/posts/consolidating-explore-github-onto-fly-io</guid>
+      <pubDate>Thu, 26 Dec 2024 12:00:00 GMT</pubDate>
+      <atom:updated>2026-12-25T12:00:00Z</atom:updated>
+      <description>Simplifying a multi-service Go and SvelteKit side project into a single multi-stage Docker binary deployed on a 1 GB Fly.io virtual machine.</description>
+      <category>go</category>
+      <category>sveltekit</category>
+      <category>docker</category>
+      <category>architecture</category>
+    </item>
+    <item>
+      <title>Separating HTTP and OPeNDAP Handlers in the NDBC API</title>
+      <link>https://cjellen.com/posts/separating-http-and-opendap-handlers-ndbc-api</link>
+      <guid isPermaLink="true">https://cjellen.com/posts/separating-http-and-opendap-handlers-ndbc-api</guid>
+      <pubDate>Sun, 24 Nov 2024 12:00:00 GMT</pubDate>
+      <atom:updated>2026-12-25T12:00:00Z</atom:updated>
+      <description>Refactoring ndbc-api into symmetric HTTP and OPeNDAP handler pipelines while replacing compiled netCDF4 bindings with lightweight scipy and h5netcdf backends.</description>
+      <category>python</category>
+      <category>noaa</category>
+      <category>oceanography</category>
+      <category>architecture</category>
+      <category>open-source</category>
+    </item>
+    <item>
+      <title>Air-Water Temperature Regimes Across Four Years of Severn River Optical Turbulence</title>
+      <link>https://cjellen.com/posts/air-water-temperature-regimes-multi-year-cn2</link>
+      <guid isPermaLink="true">https://cjellen.com/posts/air-water-temperature-regimes-multi-year-cn2</guid>
+      <pubDate>Sun, 21 Apr 2024 12:00:00 GMT</pubDate>
+      <atom:updated>2026-12-25T12:00:00Z</atom:updated>
+      <description>Examining thermal neutrality troughs, nocturnal convective persistence, and seasonal air-water temperature regimes across 1.91 million one-minute Severn River records.</description>
+      <category>optics</category>
+      <category>turbulence</category>
+      <category>micrometeorology</category>
+      <category>python</category>
+    </item>
+    <item>
+      <title>Why Negative R-Squared Happens: Pearson Correlation vs. Coefficient of Determination</title>
+      <link>https://cjellen.com/posts/coefficient-of-determination-pitfalls-otbench</link>
+      <guid isPermaLink="true">https://cjellen.com/posts/coefficient-of-determination-pitfalls-otbench</guid>
+      <pubDate>Mon, 29 Jan 2024 12:00:00 GMT</pubDate>
+      <atom:updated>2026-12-25T12:00:00Z</atom:updated>
+      <description>Disentangling squared Pearson correlation from the coefficient of determination when benchmarking biased optical turbulence models in OTBench.</description>
+      <category>optics</category>
+      <category>benchmarks</category>
+      <category>statistics</category>
+      <category>python</category>
+    </item>
+    <item>
+      <title>Standardizing Optical Turbulence Benchmarks with OTBench</title>
+      <link>https://cjellen.com/posts/standardizing-optical-turbulence-benchmarks-otbench</link>
+      <guid isPermaLink="true">https://cjellen.com/posts/standardizing-optical-turbulence-benchmarks-otbench</guid>
+      <pubDate>Fri, 12 Jan 2024 12:00:00 GMT</pubDate>
+      <atom:updated>2026-12-25T12:00:00Z</atom:updated>
+      <description>Designing OTBench to standardize chronological splits, shared missing-value masks, and Persistence and Climatology baselines across USNA and Mauna Loa Cn2 datasets.</description>
+      <category>optics</category>
+      <category>turbulence</category>
+      <category>benchmarks</category>
+      <category>python</category>
+      <category>machine-learning</category>
+    </item>
+    <item>
+      <title>Sample Efficiency of Hybrid Optical Turbulence Models in Limited-Data Regimes</title>
+      <link>https://cjellen.com/posts/sample-efficiency-hybrid-optical-turbulence-models</link>
+      <guid isPermaLink="true">https://cjellen.com/posts/sample-efficiency-hybrid-optical-turbulence-models</guid>
+      <pubDate>Wed, 21 Jun 2023 12:00:00 GMT</pubDate>
+      <atom:updated>2026-12-25T12:00:00Z</atom:updated>
+      <description>Quantifying how many days-equivalent of local scintillometer telemetry a new field site needs before standalone boosted trees catch up to physics-anchored hybrid Cn2 models.</description>
+      <category>optics</category>
+      <category>turbulence</category>
+      <category>machine-learning</category>
+      <category>python</category>
+    </item>
+    <item>
+      <title>Hexagonal H3 Spatial Graphs for Global Weather Forecasting</title>
+      <link>https://cjellen.com/posts/hexagonal-spatial-graphs-weather-forecasting-h3</link>
+      <guid isPermaLink="true">https://cjellen.com/posts/hexagonal-spatial-graphs-weather-forecasting-h3</guid>
+      <pubDate>Thu, 08 Jun 2023 12:00:00 GMT</pubDate>
+      <atom:updated>2026-12-25T12:00:00Z</atom:updated>
+      <description>Projecting ERA5 reanalysis grids onto multi-resolution Uber H3 hexagonal graphs and passing atmospheric messages with PyTorch Geometric MetaLayers.</description>
+      <category>graphs</category>
+      <category>time-series</category>
+      <category>pytorch</category>
+      <category>python</category>
+    </item>
+    <item>
+      <title>Hexagonal Cache Interfaces in Go with In-Memory and Redis Adapters</title>
+      <link>https://cjellen.com/posts/hexagonal-storage-interfaces-go-redis</link>
+      <guid isPermaLink="true">https://cjellen.com/posts/hexagonal-storage-interfaces-go-redis</guid>
+      <pubDate>Sun, 16 Apr 2023 12:00:00 GMT</pubDate>
+      <atom:updated>2026-12-25T12:00:00Z</atom:updated>
+      <description>Decoupling GitHub GraphQL ingestion from persistence details in Go using a small domain-typed cache interface backed by interchangeable in-memory and Redis stores.</description>
+      <category>go</category>
+      <category>redis</category>
+      <category>architecture</category>
+      <category>testing</category>
+    </item>
+    <item>
+      <title>Protobuf Specifications as a Single Source of Truth in Go and SvelteKit</title>
+      <link>https://cjellen.com/posts/protobuf-and-grpc-design-by-contract</link>
+      <guid isPermaLink="true">https://cjellen.com/posts/protobuf-and-grpc-design-by-contract</guid>
+      <pubDate>Sun, 12 Mar 2023 12:00:00 GMT</pubDate>
+      <atom:updated>2026-12-25T12:00:00Z</atom:updated>
+      <description>Using a single Protobuf contract and buf code generation to keep Go gRPC services, REST gateways, and SvelteKit TypeScript clients synchronized in Explore GitHub.</description>
+      <category>go</category>
+      <category>protobuf</category>
+      <category>grpc</category>
+      <category>sveltekit</category>
+      <category>architecture</category>
+    </item>
+    <item>
+      <title>Mocking HTTP with Pytest</title>
+      <link>https://cjellen.com/posts/mocking-http-with-pytest</link>
+      <guid isPermaLink="true">https://cjellen.com/posts/mocking-http-with-pytest</guid>
+      <pubDate>Thu, 08 Dec 2022 12:00:00 GMT</pubDate>
+      <description>Sometimes you need to test code that interacts with the web. This post offers some reflections on mocking time-dependent HTTP requests with Pytest.</description>
+      <category>python</category>
+      <category>testing</category>
+      <category>pytest</category>
+      <category>software-engineering</category>
+    </item>
+    <item>
+      <title>A Python API for the National Data Buoy Center</title>
+      <link>https://cjellen.com/posts/ndbc-api</link>
+      <guid isPermaLink="true">https://cjellen.com/posts/ndbc-api</guid>
+      <pubDate>Thu, 24 Nov 2022 12:00:00 GMT</pubDate>
+      <atom:updated>2026-12-25T12:00:00Z</atom:updated>
+      <description>Streamlining oceanographic and atmospheric data workflows with an open-source Python wrapper around NOAA&apos;s National Data Buoy Center.</description>
+      <category>python</category>
+      <category>open-source</category>
+      <category>oceanography</category>
+      <category>noaa</category>
+    </item>
+    <item>
+      <title>Reflections on the Trident Scholar Program</title>
+      <link>https://cjellen.com/posts/trident-project-reflections</link>
+      <guid isPermaLink="true">https://cjellen.com/posts/trident-project-reflections</guid>
+      <pubDate>Thu, 10 Nov 2022 12:00:00 GMT</pubDate>
+      <description>Reflections on the United States Naval Academy Trident Scholar program, optical turbulence research, and the transition from engineering breadth to mathematical rigor.</description>
+      <category>research</category>
+      <category>optics</category>
+      <category>turbulence</category>
+      <category>machine-learning</category>
+      <category>usna</category>
+    </item>
+    <item>
+      <title>Handling Sensor Dropouts in Turbulence Time Series with GRU-D</title>
+      <link>https://cjellen.com/posts/handling-missingness-in-turbulence-time-series-grud</link>
+      <guid isPermaLink="true">https://cjellen.com/posts/handling-missingness-in-turbulence-time-series-grud</guid>
+      <pubDate>Tue, 18 Oct 2022 12:00:00 GMT</pubDate>
+      <atom:updated>2026-12-25T12:00:00Z</atom:updated>
+      <description>Testing recurrent missingness-decay networks (GRU-D) against lag-expanded LightGBM trees across 115,803 ten-minute Severn River turbulence intervals.</description>
+      <category>optics</category>
+      <category>turbulence</category>
+      <category>time-series</category>
+      <category>pytorch</category>
+    </item>
+    <item>
+      <title>Exploring Galaxy Morphology Manifolds with UMAP and Projected GANs</title>
+      <link>https://cjellen.com/posts/morphological-galaxy-manifolds-umap-gans</link>
+      <guid isPermaLink="true">https://cjellen.com/posts/morphological-galaxy-manifolds-umap-gans</guid>
+      <pubDate>Mon, 21 Mar 2022 12:00:00 GMT</pubDate>
+      <atom:updated>2026-12-25T12:00:00Z</atom:updated>
+      <description>Projecting 17,736 Galaxy10 DECals cutouts with UMAP to see how sky orientation shapes pixel geometry and where unconditional Projected GANs drop merging galaxy modes.</description>
+      <category>computer-vision</category>
+      <category>umap</category>
+      <category>generative-models</category>
+      <category>python</category>
+    </item>
+    <item>
+      <title>Mapping Judicial Citation Networks with CourtListener and UMAP</title>
+      <link>https://cjellen.com/posts/judicial-citation-networks-courtlistener-umap</link>
+      <guid isPermaLink="true">https://cjellen.com/posts/judicial-citation-networks-courtlistener-umap</guid>
+      <pubDate>Tue, 08 Mar 2022 12:00:00 GMT</pubDate>
+      <atom:updated>2026-12-25T12:00:00Z</atom:updated>
+      <description>Embedding millions of federal appellate and Supreme Court opinion citations with CSRGraph, GGVec, and UMAP to visualize precedent structure across circuits.</description>
+      <category>graphs</category>
+      <category>umap</category>
+      <category>nlp</category>
+      <category>python</category>
+    </item>
+    <item>
+      <title>Estimating Optical Turbulence from Images with PyTorch and ResNet</title>
+      <link>https://cjellen.com/posts/estimating-optical-turbulence-from-images-resnet</link>
+      <guid isPermaLink="true">https://cjellen.com/posts/estimating-optical-turbulence-from-images-resnet</guid>
+      <pubDate>Wed, 02 Mar 2022 12:00:00 GMT</pubDate>
+      <atom:updated>2026-12-25T12:00:00Z</atom:updated>
+      <description>Training residual convolutional networks in PyTorch and PyTorch Lightning to regress log10 Cn2 directly from turbulence-degraded imagery.</description>
+      <category>optics</category>
+      <category>turbulence</category>
+      <category>computer-vision</category>
+      <category>pytorch</category>
+    </item>
+    <item>
+      <title>Auditing S&amp;P 500 Earnings Call Parsers with BERTopic and GPT-2</title>
+      <link>https://cjellen.com/posts/executive-topic-modeling-and-autoceo</link>
+      <guid isPermaLink="true">https://cjellen.com/posts/executive-topic-modeling-and-autoceo</guid>
+      <pubDate>Sun, 06 Feb 2022 12:00:00 GMT</pubDate>
+      <atom:updated>2026-12-25T12:00:00Z</atom:updated>
+      <description>Scraping seven years of S&amp;P 500 earnings call transcripts, catching silent HTML speaker-boundary bugs with BERTopic, and fine-tuning sector-specific GPT-2 models.</description>
+      <category>nlp</category>
+      <category>transformers</category>
+      <category>topic-modeling</category>
+      <category>python</category>
+    </item>
+    <item>
+      <title>Residual-Corrected Macro-Meteorological Models for Optical Turbulence</title>
+      <link>https://cjellen.com/posts/macro-meteorological-boosted-trees-cn2</link>
+      <guid isPermaLink="true">https://cjellen.com/posts/macro-meteorological-boosted-trees-cn2</guid>
+      <pubDate>Tue, 14 Sep 2021 12:00:00 GMT</pubDate>
+      <atom:updated>2026-12-25T12:00:00Z</atom:updated>
+      <description>Evaluating classical Sadot-Kopeika and Wang macro-meteorological regressions over the Severn River and correcting their systematic bias with gradient-boosted trees.</description>
+      <category>optics</category>
+      <category>turbulence</category>
+      <category>machine-learning</category>
+      <category>python</category>
+    </item>
+    <item>
+      <title>Time-Step Sensitivity When Forecasting the Lorenz Attractor</title>
+      <link>https://cjellen.com/posts/lorenz-attractor-time-step-neural-forecasting</link>
+      <guid isPermaLink="true">https://cjellen.com/posts/lorenz-attractor-time-step-neural-forecasting</guid>
+      <pubDate>Tue, 27 Apr 2021 12:00:00 GMT</pubDate>
+      <atom:updated>2026-12-25T12:00:00Z</atom:updated>
+      <description>Integrating the chaotic Lorenz system across variable step sizes and evaluating one-step neural state-transition surrogates under Lyapunov divergence.</description>
+      <category>dynamical-systems</category>
+      <category>chaos</category>
+      <category>deep-learning</category>
+      <category>python</category>
+    </item>
+    <item>
+      <title>Training a Low-Resource Transformer on Nigerian Pidgin</title>
+      <link>https://cjellen.com/posts/low-resource-transformer-translation-pidgin</link>
+      <guid isPermaLink="true">https://cjellen.com/posts/low-resource-transformer-translation-pidgin</guid>
+      <pubDate>Wed, 21 Apr 2021 12:00:00 GMT</pubDate>
+      <atom:updated>2026-12-25T12:00:00Z</atom:updated>
+      <description>Scraping and verse-aligning a Nigerian Pidgin parallel corpus, sizing custom WordPiece subword vocabularies, and inspecting early Transformer cross-attention.</description>
+      <category>nlp</category>
+      <category>machine-translation</category>
+      <category>transformers</category>
+      <category>python</category>
+    </item>
+    <item>
+      <title>From Monin-Obukhov Similarity Theory to Optical Turbulence</title>
+      <link>https://cjellen.com/posts/monin-obukhov-similarity-to-cn2</link>
+      <guid isPermaLink="true">https://cjellen.com/posts/monin-obukhov-similarity-to-cn2</guid>
+      <pubDate>Thu, 28 Jan 2021 12:00:00 GMT</pubDate>
+      <atom:updated>2026-12-25T12:00:00Z</atom:updated>
+      <description>Connecting eddy-covariance surface fluxes to the refractive index structure parameter Cn2 through Monin-Obukhov similarity functions and stationarity screening.</description>
+      <category>optics</category>
+      <category>turbulence</category>
+      <category>micrometeorology</category>
+      <category>python</category>
+    </item>
+    <item>
+      <title>High-Frequency Eddy-Covariance Logging with CRBasic</title>
+      <link>https://cjellen.com/posts/eddy-covariance-sensor-programming-crbasic</link>
+      <guid isPermaLink="true">https://cjellen.com/posts/eddy-covariance-sensor-programming-crbasic</guid>
+      <pubDate>Thu, 26 Nov 2020 12:00:00 GMT</pubDate>
+      <atom:updated>2026-12-25T12:00:00Z</atom:updated>
+      <description>Programming a Campbell Scientific CR1000X datalogger at 40 Hz to synchronize an IRGASON gas analyzer and dual CSAT3B 3D sonic anemometers on the Severn River.</description>
+      <category>optics</category>
+      <category>turbulence</category>
+      <category>micrometeorology</category>
+      <category>instrumentation</category>
+    </item>
+    <item>
+      <title>Predictor Importance in Near-Maritime Optical Turbulence</title>
+      <link>https://cjellen.com/posts/random-forest-predictor-importance-cn2</link>
+      <guid isPermaLink="true">https://cjellen.com/posts/random-forest-predictor-importance-cn2</guid>
+      <pubDate>Fri, 18 Sep 2020 12:00:00 GMT</pubDate>
+      <atom:updated>2026-12-25T12:00:00Z</atom:updated>
+      <description>Using recursive binary splitting and random forest nodal purity analysis to evaluate 12 environmental parameters in near-maritime optical turbulence.</description>
+      <category>optics</category>
+      <category>turbulence</category>
+      <category>machine-learning</category>
+      <category>random-forests</category>
+    </item>
+    <item>
+      <title>Establishing a Scintillometer Link Over the Severn River</title>
+      <link>https://cjellen.com/posts/severn-river-scintillometer-link</link>
+      <guid isPermaLink="true">https://cjellen.com/posts/severn-river-scintillometer-link</guid>
+      <pubDate>Mon, 24 Aug 2020 12:00:00 GMT</pubDate>
+      <atom:updated>2026-12-25T12:00:00Z</atom:updated>
+      <description>Field notes on deploying an 890-meter optical scintillometer link across the Severn River and synchronizing meteorological time series.</description>
+      <category>optics</category>
+      <category>turbulence</category>
+      <category>python</category>
+      <category>noaa</category>
+    </item>
+    <item>
+      <title>Computing Temporal Hour Weight for Diurnal Turbulence Modeling</title>
+      <link>https://cjellen.com/posts/temporal-hour-weight-and-solar-geometry</link>
+      <guid isPermaLink="true">https://cjellen.com/posts/temporal-hour-weight-and-solar-geometry</guid>
+      <pubDate>Thu, 28 May 2020 12:00:00 GMT</pubDate>
+      <atom:updated>2026-12-25T12:00:00Z</atom:updated>
+      <description>Replacing wall-clock timestamps with solar-geometry temporal hour weights and fractional seasonality in multi-season atmospheric datasets.</description>
+      <category>optics</category>
+      <category>turbulence</category>
+      <category>python</category>
+      <category>time-series</category>
+    </item>
+  </channel>
+</rss>

@@ -1,0 +1,432 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="icon" href="../favicon.png" />
+		<link href="../_app/immutable/entry/start.C7u82zpU.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/BaRS97x4.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/2yy2acIc.js" rel="modulepreload">
+		<link href="../_app/immutable/entry/app.CUvUR1gC.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/r5xNQksI.js" rel="modulepreload">
+		<link href="../_app/immutable/nodes/0.DRuOGoKz.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/DZ6hQrp4.js" rel="modulepreload">
+		<link href="../_app/immutable/nodes/4.CE9NnaF7.js" rel="modulepreload">
+		<link href="../_app/immutable/chunks/DJ8prwG3.js" rel="modulepreload">
+		<title>Time-Step Sensitivity When Forecasting the Lorenz Attractor | Christopher Jellen</title><!-- HEAD_svelte-1pddslu_START --><link rel="alternate" type="application/rss+xml" title="Christopher Jellen — Technical Essays" href="https://cjellen.com/rss.xml"><!-- HEAD_svelte-1pddslu_END --><!-- HEAD_svelte-7nyi7q_START --><meta name="description" content="Integrating the chaotic Lorenz system across variable step sizes and evaluating one-step neural state-transition surrogates under Lyapunov divergence."><link rel="canonical" href="https://cjellen.com/posts/lorenz-attractor-time-step-neural-forecasting"><meta property="og:type" content="article"><meta property="og:title" content="Time-Step Sensitivity When Forecasting the Lorenz Attractor | Christopher Jellen"><meta property="og:description" content="Integrating the chaotic Lorenz system across variable step sizes and evaluating one-step neural state-transition surrogates under Lyapunov divergence."><meta property="og:url" content="https://cjellen.com/posts/lorenz-attractor-time-step-neural-forecasting"><meta property="og:image" content="https://cjellen.com/_app/immutable/assets/lorenz-ensemble-trajectories.DcQeso6G.png"><meta property="article:published_time" content="2021-04-27"><meta property="article:modified_time" content="2026-12-25"><meta name="twitter:card" content="summary_large_image"><!-- HTML_TAG_START --><script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Time-Step Sensitivity When Forecasting the Lorenz Attractor","description":"Integrating the chaotic Lorenz system across variable step sizes and evaluating one-step neural state-transition surrogates under Lyapunov divergence.","datePublished":"2021-04-27","dateModified":"2026-12-25","url":"https://cjellen.com/posts/lorenz-attractor-time-step-neural-forecasting","image":"https://cjellen.com/_app/immutable/assets/lorenz-ensemble-trajectories.DcQeso6G.png","keywords":"dynamical-systems, chaos, deep-learning, python","author":{"@type":"Person","name":"Christopher Jellen","url":"https://cjellen.com"}}</script><!-- HTML_TAG_END --><!-- HEAD_svelte-7nyi7q_END -->
+		<link href="../_app/immutable/assets/0.Bm4PS-Hn.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/Badge.Cjxi6z56.css" rel="stylesheet">
+		<link href="../_app/immutable/assets/4.BZ6lLpna.css" rel="stylesheet">
+	</head>
+	<body data-sveltekit-preload-data="hover">
+		<div style="display: contents">    <header id="navbar" class="navbar h-14 w-full inset-x-0 fixed z-10 top-0 bg-gray-700 text-gray-50 flex items-center justify-between px-4 sm:px-6"><div class="flex items-center justify-start gap-2.5 text-lg sm:text-2xl min-w-0"><a href="/#banner" class="brand-link flex items-center gap-2.5 min-w-0 svelte-3rry25"><img src="/_app/immutable/assets/logo.CKN0v9MN.png" alt="Christopher Jellen portrait logo" width="40" height="40" class="logo rounded-full svelte-3rry25"> <span class="whitespace-nowrap font-medium">Christopher Jellen</span></a> <div class="social-inline flex items-center gap-2 ml-1 svelte-3rry25"><a href="https://github.com/cdjellen" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="GitHub" class="social-link svelte-3rry25"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="" aria-hidden="true" width="22" height="22" class="icon svelte-3rry25 invert-icon"> </a><a href="https://www.linkedin.com/in/cdjellen/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn" class="social-link svelte-3rry25"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/linkedin/linkedin-original.svg" alt="" aria-hidden="true" width="22" height="22" class="icon svelte-3rry25"> </a></div></div> <nav aria-label="Primary navigation" class="desktop-nav items-center justify-end gap-6 text-base lg:text-lg svelte-3rry25"><a href="/#experiences" class="nav-link svelte-3rry25">Experience</a><a href="/#projects" class="nav-link svelte-3rry25">Projects</a><a href="/#publications" class="nav-link svelte-3rry25">Publications</a><a href="/#posts" class="nav-link svelte-3rry25">Posts</a><a href="/#resume" class="nav-link svelte-3rry25">Resume</a></nav> <div class="mobile-menu-trigger flex items-center justify-end svelte-3rry25"><button type="button" class="hamburger svelte-3rry25" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav"><span class="bar svelte-3rry25"></span> <span class="bar svelte-3rry25"></span> <span class="bar svelte-3rry25"></span></button></div>  </header>  <main> <article class="post-article-section svelte-18877gp"><div class="post-article-shell rounded-2xl svelte-18877gp"><nav class="post-breadcrumbs svelte-18877gp" aria-label="Post navigation" data-svelte-h="svelte-15v26ge"><a href="/#banner" class="breadcrumb-link svelte-18877gp">← Home</a> <span aria-hidden="true">·</span> <a href="/posts" class="breadcrumb-link svelte-18877gp">All Posts</a></nav>  <header class="post-header svelte-18877gp"><div class="post-meta svelte-18877gp"><span>Work from <time datetime="2021-04-27">April 2021</time></span> <span aria-hidden="true" data-svelte-h="svelte-195fw1s">·</span> <span>Last updated <time datetime="2026-12-25">25 December 2026</time></span> <span aria-hidden="true" data-svelte-h="svelte-195fw1s">·</span> <span>4 min read</span></div> <h1 class="post-heading text-outline-md svelte-18877gp">Time-Step Sensitivity When Forecasting the Lorenz Attractor</h1> <p class="post-lead svelte-18877gp">Integrating the chaotic Lorenz system across variable step sizes and evaluating one-step neural state-transition surrogates under Lyapunov divergence.</p> <div class="post-tags svelte-18877gp" aria-label="Post topics"><a href="/posts?tag=dynamical-systems" class="tag-pill svelte-18877gp">#dynamical-systems</a><a href="/posts?tag=chaos" class="tag-pill svelte-18877gp">#chaos</a><a href="/posts?tag=deep-learning" class="tag-pill svelte-18877gp">#deep-learning</a><a href="/posts?tag=python" class="tag-pill svelte-18877gp">#python</a></div> <div class="post-badges svelte-18877gp"><span class="badge-chip svelte-14pgbdl" title="Python"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" class="badge-icon svelte-14pgbdl" alt="Python" width="28" height="28" loading="lazy"> </span><span class="badge-chip svelte-14pgbdl" title="NumPy"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg" class="badge-icon svelte-14pgbdl" alt="NumPy" width="28" height="28" loading="lazy"> </span></div></header> <hr class="post-divider svelte-18877gp">  <div class="post-prose svelte-18877gp"> <!-- HTML_TAG_START --><p>When training a neural network to forecast a dynamical system, single-step validation loss is often used as the primary metric. In a chaotic system such as the Lorenz attractor, however, a low single-step error does not guarantee a useful multi-step forecast; once predictions are fed back autoregressively, small local errors grow exponentially. A model that maps <span class="math-inline"><strong class="math-bf">x</strong><sub>t</sub></span> to <span class="math-inline"><strong class="math-bf">x</strong><sub>t + &Delta; t</sub></span> with a single-step MSE below <span class="math-inline">0.003</span> will still diverge from the true trajectory within a few Lyapunov times.</p>
+
+<p>In order to study how the integration time-step <span class="math-inline">&Delta; t</span> affects that divergence, I generated ensembles of trajectories from the Lorenz equations using <code>scipy.integrate.odeint</code>, and trained feed-forward neural networks with composite radial-basis and sigmoidal activation layers to approximate the flow map across several step sizes.</p>
+
+<h3 id="integrating-the-lorenz-equations">Integrating the Lorenz equations</h3>
+
+<p>The Lorenz (1963) system models simplified atmospheric convection through three coupled ordinary differential equations parameterized by the Prandtl number <span class="math-inline">&sigma; = 10</span>, the Rayleigh number <span class="math-inline">&rho; = 28</span>, and the geometric aspect ratio <span class="math-inline">&beta; = 8/3</span>:</p>
+
+<div class="math-display" role="math"><span class="math-frac"><span class="math-num">dx</span><span class="math-den">dt</span></span> = &sigma; (y - x), <span class="math-space-lg"></span> <span class="math-frac"><span class="math-num">dy</span><span class="math-den">dt</span></span> = x(&rho; - z) - y, <span class="math-space-lg"></span> <span class="math-frac"><span class="math-num">dz</span><span class="math-den">dt</span></span> = xy - &beta; z</div>
+
+<p>Two unstable fixed points sit at <span class="math-inline">(&plusmn; 8.485, &plusmn; 8.485, 27)</span> inside a strange attractor whose maximal Lyapunov exponent is <span class="math-inline">&lambda;<sub>1</sub> &asymp; 0.9056<span class="math-rm"> s</span><sup>-1</sup></span>. Any discrepancy <span class="math-inline">&delta;<sub>0</sub></span> between a true state and a model prediction grows on average as <span class="math-inline">&Vert;&delta;(t)&Vert; &sim; &Vert;&delta;<sub>0</sub>&Vert;&#8239; e<sup>&lambda;<sub>1</sub> t</sup></span>; at the same time, vector-field divergence is strictly negative at <span class="math-inline">&nabla; &middot; <strong class="math-bf">f</strong> = -13.67</span>, so phase-space volumes contract rapidly onto a thin manifold of Kaplan-Yorke dimension <span class="math-inline">D<sub>KY</sub> &asymp; 2.06</span>.</p>
+
+<h4 id="generating-training-trajectories">Generating training trajectories</h4>
+
+<p>To sample both the initial transient approach and the two-lobed manifold itself, I integrated <span class="math-inline">N = 100</span> trajectories from uniform random initial conditions in <span class="math-inline">[-15, 15]<sup>3</sup></span> over <span class="math-inline">t &isin; [0, 8]</span> seconds at step size <span class="math-inline">&Delta; t = 0.01<span class="math-rm"> s</span></span>. Slicing each trajectory into adjacent state vectors <span class="math-inline">(<strong class="math-bf">x</strong><sub>t</sub>, <strong class="math-bf">x</strong><sub>t + &Delta; t</sub>)</span> yields a supervised training set for the discrete flow map <span class="math-inline">&Phi;<sub>&Delta; t</sub>: <span class="math-bb">&#8477;</span><sup>3</sup> &rarr; <span class="math-bb">&#8477;</span><sup>3</sup></span>.</p>
+
+<div class="code-block-shell"><div class="code-block-bar"><span class="code-lang">Python</span><button type="button" class="code-copy-btn" data-copy-code aria-label="Copy Python code">Copy</button></div><pre data-language="python"><code class="language-python"><span class="tok-kw">import</span> numpy <span class="tok-kw">as</span> np
+<span class="tok-kw">from</span> scipy <span class="tok-kw">import</span> integrate
+
+
+<span class="tok-kw">def</span> <span class="tok-fn">lorenz_deriv</span>(
+    state: <span class="tok-typ">tuple</span>[<span class="tok-typ">float</span>, <span class="tok-typ">float</span>, <span class="tok-typ">float</span>],
+    t: <span class="tok-typ">float</span>,
+    sigma: <span class="tok-typ">float</span> = <span class="tok-num">10.0</span>,
+    beta: <span class="tok-typ">float</span> = <span class="tok-num">8.0</span> / <span class="tok-num">3.0</span>,
+    rho: <span class="tok-typ">float</span> = <span class="tok-num">28.0</span>,
+) -&gt; <span class="tok-typ">list</span>[<span class="tok-typ">float</span>]:
+    x, y, z = state
+    <span class="tok-kw">return</span> [sigma * (y - x), x * (rho - z) - y, x * y - beta * z]
+
+
+<span class="tok-kw">def</span> <span class="tok-fn">generate_lorenz_dataset</span>(
+    n_trajectories: <span class="tok-typ">int</span> = <span class="tok-num">100</span>, dt: <span class="tok-typ">float</span> = <span class="tok-num">0.01</span>, t_max: <span class="tok-typ">float</span> = <span class="tok-num">8.0</span>, seed: <span class="tok-typ">int</span> = <span class="tok-num">123</span>
+) -&gt; <span class="tok-typ">tuple</span>[np.ndarray, np.ndarray]:
+    rng = np.random.<span class="tok-fn">default_rng</span>(seed)
+    t_grid = np.<span class="tok-fn">arange</span>(<span class="tok-num">0.0</span>, t_max, dt)
+    x0_ensemble = <span class="tok-num">30.0</span> * (rng.<span class="tok-fn">random</span>((n_trajectories, <span class="tok-num">3</span>)) - <span class="tok-num">0.5</span>)
+    trajectories = np.<span class="tok-fn">asarray</span>(
+        [integrate.<span class="tok-fn">odeint</span>(lorenz_deriv, x0, t_grid) <span class="tok-kw">for</span> x0 <span class="tok-kw">in</span> x0_ensemble]
+    )
+    inputs = trajectories[:, :-<span class="tok-num">1</span>, :].<span class="tok-fn">reshape</span>(-<span class="tok-num">1</span>, <span class="tok-num">3</span>)
+    targets = trajectories[:, <span class="tok-num">1</span>:, :].<span class="tok-fn">reshape</span>(-<span class="tok-num">1</span>, <span class="tok-num">3</span>)
+    <span class="tok-kw">return</span> inputs, targets</code></pre></div>
+
+<p>Across 100 trajectories of 800 steps each, this setup yields 79,900 transition pairs <span class="math-inline">(<strong class="math-bf">x</strong><sub>t</sub>, <strong class="math-bf">x</strong><sub>t+&Delta; t</sub>)</span>. I repeated the integration across <span class="math-inline">&Delta; t &isin; {0.005, 0.01, 0.025, 0.05}<span class="math-rm"> s</span></span> to isolate how step size shapes multi-step rollout error.</p>
+
+<figure class="post-figure post-artifact-figure"><iframe id="artifact-lorenz-attractor-time-step-neural-forecasting---lorenz-interactive-html" data-artifact-id="lorenz-attractor-time-step-neural-forecasting---lorenz-interactive-html" class="post-artifact-iframe" title="Interactive Lorenz Attractor Step-Size and Perturbation Explorer" sandbox="allow-scripts" style="height: 360px;" srcdoc="&lt;!doctype html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+	&lt;head&gt;
+		&lt;meta charset=&quot;utf-8&quot; /&gt;
+		&lt;style&gt;
+			.widget {
+				background: var(--bg-elevated);
+				border: 1px solid var(--border);
+				border-radius: 10px;
+				padding: 16px 18px;
+				font-family: var(--font-sans);
+				color: var(--text);
+			}
+			.controls {
+				display: grid;
+				grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+				gap: 14px;
+				margin-bottom: 10px;
+			}
+			.control label {
+				display: flex;
+				justify-content: space-between;
+				font-size: 13px;
+				color: var(--text-muted);
+				margin-bottom: 4px;
+			}
+			.control input[type='range'] {
+				width: 100%;
+				accent-color: var(--accent);
+			}
+			.legend {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 16px;
+				font-size: 12px;
+				color: var(--text-muted);
+				margin-bottom: 8px;
+			}
+			.legend-item {
+				display: inline-flex;
+				align-items: center;
+				gap: 7px;
+			}
+			.swatch-ref {
+				width: 18px;
+				height: 2.5px;
+				background: var(--accent);
+				display: inline-block;
+			}
+			.swatch-pert {
+				width: 18px;
+				border-top: 2.5px dashed #f97316;
+				display: inline-block;
+			}
+			svg {
+				width: 100%;
+				height: 224px;
+				display: block;
+				background: var(--bg);
+				border: 1px solid var(--border);
+				border-radius: 8px;
+			}
+			.footer {
+				display: flex;
+				flex-wrap: wrap;
+				justify-content: space-between;
+				gap: 8px;
+				font-size: 12px;
+				color: var(--text-muted);
+				margin-top: 8px;
+				font-family: var(--font-mono);
+			}
+		&lt;/style&gt;
+	&lt;style&gt;
+:root {
+	--surface-section: #222222;
+	--surface-card: #2f323f;
+	--surface-code: #161922;
+	--bg: #161922;
+	--bg-elevated: #1e2230;
+	--border: rgba(148, 163, 184, 0.24);
+	--text: #f1f5f9;
+	--text-primary: #f1f5f9;
+	--text-muted: #cbd5e1;
+	--accent: #60a5fa;
+	--accent-blue: #60a5fa;
+	--accent-cta: #007bff;
+	--font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif;
+	--font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, &quot;Courier New&quot;, monospace;
+	color-scheme: dark;
+}
+html, body {
+	margin: 0;
+	padding: 0;
+	height: auto;
+	overflow: hidden;
+	background-color: transparent;
+	color: var(--text-primary);
+	font-family: var(--font-sans);
+}
+&lt;/style&gt;
+&lt;script&gt;
+(function() {
+	var id = &quot;lorenz-attractor-time-step-neural-forecasting---lorenz-interactive-html&quot;;
+	function reportHeight() {
+		var target = document.body &amp;&amp; document.body.firstElementChild ? document.body.firstElementChild : document.body;
+		if (!target) return;
+		var h = Math.ceil(target.getBoundingClientRect().height);
+		if (h &gt; 0 &amp;&amp; window.parent) {
+			window.parent.postMessage({ type: 'cjellen:artifact-resize', id: id, height: h }, '*');
+		}
+	}
+	window.addEventListener('load', function() {
+		reportHeight();
+		if (typeof ResizeObserver !== 'undefined') {
+			var ro = new ResizeObserver(reportHeight);
+			ro.observe(document.documentElement);
+			if (document.body &amp;&amp; document.body.firstElementChild) {
+				ro.observe(document.body.firstElementChild);
+			}
+		}
+	});
+	window.addEventListener('message', function(ev) {
+		if (ev &amp;&amp; ev.data &amp;&amp; ev.data.type === 'cjellen:request-height') {
+			reportHeight();
+		}
+	});
+	setTimeout(reportHeight, 50);
+	setTimeout(reportHeight, 250);
+	setTimeout(reportHeight, 750);
+})();
+&lt;/script&gt;&lt;/head&gt;
+	&lt;body&gt;
+		&lt;div class=&quot;widget&quot;&gt;
+			&lt;div class=&quot;controls&quot;&gt;
+				&lt;div class=&quot;control&quot;&gt;
+					&lt;label&gt;
+						&lt;span&gt;Rollout Step Size (dt)&lt;/span&gt;
+						&lt;strong id=&quot;dt-label&quot;&gt;0.010 s&lt;/strong&gt;
+					&lt;/label&gt;
+					&lt;input id=&quot;dt&quot; type=&quot;range&quot; min=&quot;0.005&quot; max=&quot;0.050&quot; step=&quot;0.005&quot; value=&quot;0.010&quot; /&gt;
+				&lt;/div&gt;
+				&lt;div class=&quot;control&quot;&gt;
+					&lt;label&gt;
+						&lt;span&gt;Initial Perturbation (dx_0)&lt;/span&gt;
+						&lt;strong id=&quot;eps-label&quot;&gt;10^(-3.0)&lt;/strong&gt;
+					&lt;/label&gt;
+					&lt;input id=&quot;eps&quot; type=&quot;range&quot; min=&quot;-4&quot; max=&quot;-1&quot; step=&quot;0.5&quot; value=&quot;-3&quot; /&gt;
+				&lt;/div&gt;
+			&lt;/div&gt;
+			&lt;div class=&quot;legend&quot;&gt;
+				&lt;span class=&quot;legend-item&quot;
+					&gt;&lt;span class=&quot;swatch-ref&quot;&gt;&lt;/span&gt;Reference RK4 (dt_ref = 0.001 s)&lt;/span
+				&gt;
+				&lt;span class=&quot;legend-item&quot;
+					&gt;&lt;span class=&quot;swatch-pert&quot;&gt;&lt;/span&gt;Discretized &amp;amp; Perturbed Rollout (step dt,
+					+dx_0)&lt;/span
+				&gt;
+			&lt;/div&gt;
+			&lt;svg id=&quot;lorenz-svg&quot; viewBox=&quot;0 0 640 224&quot;&gt;&lt;/svg&gt;
+			&lt;div class=&quot;footer&quot;&gt;
+				&lt;span id=&quot;div-step&quot;&gt;Lobe separation (||delta|| &amp;gt; 5.0): --&lt;/span&gt;
+				&lt;span id=&quot;final-err&quot;&gt;Terminal L2 separation (T = 8.0 s): --&lt;/span&gt;
+			&lt;/div&gt;
+		&lt;/div&gt;
+		&lt;script&gt;
+			const dtInput = document.getElementById('dt');
+			const epsInput = document.getElementById('eps');
+			const svg = document.getElementById('lorenz-svg');
+
+			function rk4Step(s, dt) {
+				const sigma = 10.0,
+					beta = 8.0 / 3.0,
+					rho = 28.0;
+				const f = ([x, y, z]) =&gt; [sigma * (y - x), x * (rho - z) - y, x * y - beta * z];
+				const k1 = f(s);
+				const k2 = f([s[0] + 0.5 * dt * k1[0], s[1] + 0.5 * dt * k1[1], s[2] + 0.5 * dt * k1[2]]);
+				const k3 = f([s[0] + 0.5 * dt * k2[0], s[1] + 0.5 * dt * k2[1], s[2] + 0.5 * dt * k2[2]]);
+				const k4 = f([s[0] + dt * k3[0], s[1] + dt * k3[1], s[2] + dt * k3[2]]);
+				return [
+					s[0] + (dt / 6.0) * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]),
+					s[1] + (dt / 6.0) * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]),
+					s[2] + (dt / 6.0) * (k1[2] + 2 * k2[2] + 2 * k3[2] + k4[2])
+				];
+			}
+
+			// Precompute fine reference trajectory once at dt_ref = 0.001 s over T = 8.0 s (8,001 points)
+			const TOTAL_T = 8.0;
+			const DT_REF = 0.001;
+			const REF_LEN = Math.round(TOTAL_T / DT_REF);
+			const refStates = new Array(REF_LEN + 1);
+			refStates[0] = [-8.0, 8.0, 27.0];
+			for (let i = 0; i &lt; REF_LEN; i++) {
+				refStates[i + 1] = rk4Step(refStates[i], DT_REF);
+			}
+
+			function render() {
+				const dt = Number(dtInput.value);
+				const epsExp = Number(epsInput.value);
+				const eps = Math.pow(10, epsExp);
+				document.getElementById('dt-label').textContent =
+					`${dt.toFixed(3)} s (${Math.round(TOTAL_T / dt)} steps)`;
+				document.getElementById('eps-label').textContent = `10^(${epsExp.toFixed(1)})`;
+
+				const xScale = (t) =&gt; 46 + (t / TOTAL_T) * 574;
+				const yScale = (xVal) =&gt; 106 - xVal * 3.8;
+
+				const ptsRef = [];
+				for (let k = 0; k &lt;= REF_LEN; k += 10) {
+					const t = k * DT_REF;
+					ptsRef.push(`${xScale(t).toFixed(1)},${yScale(refStates[k][0]).toFixed(1)}`);
+				}
+
+				const steps = Math.round(TOTAL_T / dt);
+				let b = [-8.0 + eps, 8.0, 27.0];
+				const ptsPert = [];
+				let divergeTime = null;
+				let divergeStep = null;
+
+				for (let i = 0; i &lt;= steps; i++) {
+					const t = Math.min(TOTAL_T, i * dt);
+					const refIdx = Math.min(REF_LEN, Math.round(t / DT_REF));
+					const a = refStates[refIdx];
+					ptsPert.push(`${xScale(t).toFixed(1)},${yScale(b[0]).toFixed(1)}`);
+					const dist = Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+					if (divergeTime === null &amp;&amp; dist &gt; 5.0) {
+						divergeTime = t;
+						divergeStep = i;
+					}
+					if (i &lt; steps) b = rk4Step(b, dt);
+				}
+
+				const finalA = refStates[REF_LEN];
+				const finalDist = Math.hypot(finalA[0] - b[0], finalA[1] - b[1], finalA[2] - b[2]);
+				document.getElementById('div-step').textContent =
+					divergeTime !== null
+						? `Horizon before ||delta|| &gt; 5.0: ${divergeTime.toFixed(2)} s (${divergeStep} steps)`
+						: `Horizon before ||delta|| &gt; 5.0: &gt; 8.00 s`;
+				document.getElementById('final-err').textContent =
+					`Terminal L2 separation (T = 8.0 s): ${finalDist.toFixed(2)}`;
+
+				const divMarker =
+					divergeTime !== null
+						? `&lt;line x1=&quot;${xScale(divergeTime).toFixed(1)}&quot; y1=&quot;16&quot; x2=&quot;${xScale(divergeTime).toFixed(1)}&quot; y2=&quot;196&quot; stroke=&quot;#f97316&quot; stroke-opacity=&quot;0.55&quot; stroke-dasharray=&quot;3,3&quot;/&gt;
+						   &lt;text x=&quot;${Math.min(570, xScale(divergeTime) + 6).toFixed(1)}&quot; y=&quot;28&quot; font-size=&quot;10.5&quot; font-family=&quot;var(--font-mono)&quot; fill=&quot;#fb923c&quot;&gt;||δ|| &amp;gt; 5 at ${divergeTime.toFixed(2)}s&lt;/text&gt;`
+						: '';
+
+				svg.innerHTML = `
+					&lt;line x1=&quot;46&quot; y1=&quot;${yScale(20).toFixed(1)}&quot; x2=&quot;620&quot; y2=&quot;${yScale(20).toFixed(1)}&quot; stroke=&quot;currentColor&quot; stroke-opacity=&quot;0.09&quot;/&gt;
+					&lt;line x1=&quot;46&quot; y1=&quot;${yScale(0).toFixed(1)}&quot; x2=&quot;620&quot; y2=&quot;${yScale(0).toFixed(1)}&quot; stroke=&quot;currentColor&quot; stroke-opacity=&quot;0.24&quot; stroke-dasharray=&quot;4,4&quot;/&gt;
+					&lt;line x1=&quot;46&quot; y1=&quot;${yScale(-20).toFixed(1)}&quot; x2=&quot;620&quot; y2=&quot;${yScale(-20).toFixed(1)}&quot; stroke=&quot;currentColor&quot; stroke-opacity=&quot;0.09&quot;/&gt;
+					&lt;text x=&quot;38&quot; y=&quot;${(yScale(20) + 4).toFixed(1)}&quot; text-anchor=&quot;end&quot; font-size=&quot;10.5&quot; fill=&quot;currentColor&quot; opacity=&quot;0.6&quot;&gt;+20&lt;/text&gt;
+					&lt;text x=&quot;38&quot; y=&quot;${(yScale(0) + 4).toFixed(1)}&quot; text-anchor=&quot;end&quot; font-size=&quot;10.5&quot; fill=&quot;currentColor&quot; opacity=&quot;0.6&quot;&gt;0&lt;/text&gt;
+					&lt;text x=&quot;38&quot; y=&quot;${(yScale(-20) + 4).toFixed(1)}&quot; text-anchor=&quot;end&quot; font-size=&quot;10.5&quot; fill=&quot;currentColor&quot; opacity=&quot;0.6&quot;&gt;−20&lt;/text&gt;
+					${divMarker}
+					&lt;polyline fill=&quot;none&quot; stroke=&quot;var(--accent)&quot; stroke-width=&quot;2.2&quot; points=&quot;${ptsRef.join(' ')}&quot;/&gt;
+					&lt;polyline fill=&quot;none&quot; stroke=&quot;#f97316&quot; stroke-width=&quot;2.1&quot; stroke-dasharray=&quot;5,3&quot; points=&quot;${ptsPert.join(' ')}&quot;/&gt;
+					&lt;text x=&quot;46&quot; y=&quot;214&quot; font-size=&quot;10.5&quot; fill=&quot;currentColor&quot; opacity=&quot;0.65&quot;&gt;0 s&lt;/text&gt;
+					&lt;text x=&quot;${xScale(2).toFixed(1)}&quot; y=&quot;214&quot; text-anchor=&quot;middle&quot; font-size=&quot;10.5&quot; fill=&quot;currentColor&quot; opacity=&quot;0.65&quot;&gt;2 s&lt;/text&gt;
+					&lt;text x=&quot;${xScale(4).toFixed(1)}&quot; y=&quot;214&quot; text-anchor=&quot;middle&quot; font-size=&quot;10.5&quot; fill=&quot;currentColor&quot; opacity=&quot;0.65&quot;&gt;4 s&lt;/text&gt;
+					&lt;text x=&quot;${xScale(6).toFixed(1)}&quot; y=&quot;214&quot; text-anchor=&quot;middle&quot; font-size=&quot;10.5&quot; fill=&quot;currentColor&quot; opacity=&quot;0.65&quot;&gt;6 s&lt;/text&gt;
+					&lt;text x=&quot;620&quot; y=&quot;214&quot; text-anchor=&quot;end&quot; font-size=&quot;10.5&quot; fill=&quot;currentColor&quot; opacity=&quot;0.65&quot;&gt;x(t) to 8.0 s&lt;/text&gt;
+				`;
+			}
+
+			dtInput.addEventListener('input', render);
+			epsInput.addEventListener('input', render);
+			render();
+		&lt;/script&gt;
+	&lt;/body&gt;
+&lt;/html&gt;
+"></iframe><figcaption class="post-figcaption">Adjust the rollout time-step dt (0.005 s to 0.050 s) and initial perturbation dx_0 to compare discretized trajectories against a high-precision reference integration.</figcaption></figure>
+
+<h3 id="approximating-the-flow-map">Approximating the flow map</h3>
+
+<p>The Lorenz vector field combines linear damping terms (<span class="math-inline">-&sigma; x, -y, -&beta; z</span>) with bilinear cross-products (<span class="math-inline">-xz</span> and <span class="math-inline">xy</span>). A small single-activation multilayer perceptron often struggles to fit both the outer transient box and the saddle region near the <span class="math-inline">z</span>-axis at once.</p>
+
+<h4 id="composite-activation-layers">Composite activation layers</h4>
+
+<p>Borrowing a radial-basis transfer pattern I had first used in MATLAB's system-identification toolbox, I stacked three 10-unit hidden layers (<code>logsig</code>, <code>radbas</code>, and linear projection) in Keras. That composite stack captures both local lobe curvature and global damping inside a 293-parameter budget.</p>
+
+<div class="code-block-shell"><div class="code-block-bar"><span class="code-lang">Python</span><button type="button" class="code-copy-btn" data-copy-code aria-label="Copy Python code">Copy</button></div><pre data-language="python"><code class="language-python"><span class="tok-kw">import</span> tensorflow <span class="tok-kw">as</span> tf
+<span class="tok-kw">from</span> tensorflow.keras <span class="tok-kw">import</span> layers, models
+
+
+<span class="tok-kw">def</span> <span class="tok-fn">logsig</span>(n: tf.<span class="tok-typ">Tensor</span>) -&gt; tf.<span class="tok-typ">Tensor</span>:
+    <span class="tok-kw">return</span> <span class="tok-num">1.0</span> / (<span class="tok-num">1.0</span> + tf.<span class="tok-fn">exp</span>(-n))
+
+
+<span class="tok-kw">def</span> <span class="tok-fn">radbas</span>(n: tf.<span class="tok-typ">Tensor</span>) -&gt; tf.<span class="tok-typ">Tensor</span>:
+    <span class="tok-kw">return</span> tf.<span class="tok-fn">exp</span>(-tf.<span class="tok-fn">square</span>(n))
+
+
+<span class="tok-kw">def</span> <span class="tok-fn">build_lorenz_surrogate</span>(hidden_units: <span class="tok-typ">int</span> = <span class="tok-num">10</span>) -&gt; tf.keras.<span class="tok-typ">Model</span>:
+    model = models.<span class="tok-typ">Sequential</span>(
+        [
+            layers.<span class="tok-typ">Input</span>(shape=(<span class="tok-num">3</span>,)),
+            layers.<span class="tok-typ">Dense</span>(hidden_units, activation=logsig),
+            layers.<span class="tok-typ">Dense</span>(hidden_units, activation=radbas),
+            layers.<span class="tok-typ">Dense</span>(hidden_units, activation=<span class="tok-str">&quot;linear&quot;</span>),
+            layers.<span class="tok-typ">Dense</span>(<span class="tok-num">3</span>),
+        ]
+    )
+    model.<span class="tok-fn">compile</span>(optimizer=<span class="tok-str">&quot;adam&quot;</span>, loss=<span class="tok-str">&quot;mse&quot;</span>)
+    <span class="tok-kw">return</span> model</code></pre></div>
+
+<p>The Gaussian radial-basis units <span class="math-inline"><span class="math-op">exp</span>(-n<sup>2</sup>)</span> carve out localized support around the two attractor wings, while the sigmoidal and linear layers handle broader contraction from the outer box. Over 1,000 training epochs at <span class="math-inline">&Delta; t = 0.01<span class="math-rm"> s</span></span>, single-step MSE dropped from <span class="math-inline">122.77</span> in epoch 1 to <span class="math-inline">0.0042</span> by epoch 94, reaching <span class="math-inline">0.0030</span> by epoch 371.</p>
+
+<h4 id="multi-step-rollouts">Multi-step rollouts</h4>
+
+<p>To test the learned flow map <span class="math-inline"><span class="math-accent">&Phi;&#x0302;</span><sub>&Delta; t</sub></span> beyond one step, I closed the loop so each predicted state <span class="math-inline"><span class="math-accent"><strong class="math-bf">x</strong>&#x0302;</span><sub>k+1</sub> = <span class="math-accent">&Phi;&#x0302;</span><sub>&Delta; t</sub>(<span class="math-accent"><strong class="math-bf">x</strong>&#x0302;</span><sub>k</sub>)</span> feeds the next iteration. Comparing that rollout against <code>odeint</code> from held-out initial conditions shows how quickly local errors compound.</p>
+
+<div class="code-block-shell"><div class="code-block-bar"><span class="code-lang">Python</span><button type="button" class="code-copy-btn" data-copy-code aria-label="Copy Python code">Copy</button></div><pre data-language="python"><code class="language-python"><span class="tok-kw">def</span> <span class="tok-fn">rollout_surrogate</span>(
+    model: tf.keras.<span class="tok-typ">Model</span>, x0: np.ndarray, n_steps: <span class="tok-typ">int</span> = <span class="tok-num">800</span>
+) -&gt; np.ndarray:
+    trajectory = np.<span class="tok-fn">zeros</span>((n_steps, <span class="tok-num">3</span>), dtype=np.float32)
+    current_state = x0.<span class="tok-fn">astype</span>(np.float32).<span class="tok-fn">reshape</span>(<span class="tok-num">1</span>, <span class="tok-num">3</span>)
+    trajectory[<span class="tok-num">0</span>] = current_state[<span class="tok-num">0</span>]
+    <span class="tok-kw">for</span> step <span class="tok-kw">in</span> <span class="tok-fn">range</span>(<span class="tok-num">1</span>, n_steps):
+        current_state = model.<span class="tok-fn">predict</span>(current_state, verbose=<span class="tok-num">0</span>)
+        trajectory[step] = current_state[<span class="tok-num">0</span>]
+    <span class="tok-kw">return</span> trajectory</code></pre></div>
+
+<p>Not every step size behaves well in closed loop; choosing <span class="math-inline">&Delta; t</span> too small degrades a multi-step forecast almost as fast as choosing it too large. Comparing the four discretization regimes over a fixed <span class="math-inline">T = 8<span class="math-rm"> s</span></span> window separates curvature error from error accumulation.</p>
+
+<div class="post-table-wrap"><table class="post-table"><thead><tr><th style="text-align:left">Step-Size Discretization</th><th style="text-align:right">Steps to <span class="math-inline">T = 8<span class="math-rm"> s</span></span></th><th style="text-align:left">Single-Step Flow Curvature</th><th style="text-align:left">Dominant Closed-Loop Rollout Behavior</th></tr></thead><tbody><tr><td style="text-align:left"><strong>Coarse (<span class="math-inline">&Delta; t = 0.05<span class="math-rm"> s</span></span>)</strong></td><td style="text-align:right"><span class="math-inline">160</span></td><td style="text-align:left">Sharp nonlinear trajectory bend</td><td style="text-align:left">Underfits across lobe-switching saddle</td></tr><tr><td style="text-align:left"><strong>Intermediate (<span class="math-inline">&Delta; t = 0.025<span class="math-rm"> s</span></span>)</strong></td><td style="text-align:right"><span class="math-inline">320</span></td><td style="text-align:left">Moderate local curvature</td><td style="text-align:left">Captures lobe geometry; earlier phase slip</td></tr><tr><td style="text-align:left"><strong>Balanced (<span class="math-inline">&Delta; t = 0.01<span class="math-rm"> s</span></span>)</strong></td><td style="text-align:right"><span class="math-inline">800</span></td><td style="text-align:left">Smooth local state increment</td><td style="text-align:left">Tracks phase 4 to 5 s; stays on attractor</td></tr><tr><td style="text-align:left"><strong>Over-fine (<span class="math-inline">&Delta; t = 0.005<span class="math-rm"> s</span></span>)</strong></td><td style="text-align:right"><span class="math-inline">1,600</span></td><td style="text-align:left">Near-identity Euler step</td><td style="text-align:left">Small step biases compound over 2x iterations</td></tr></tbody></table></div>
+
+<figure class="post-gallery-container"><div class="post-gallery"><figure class="post-figure post-gallery-item"><img src="/_app/immutable/assets/lorenz-ensemble-trajectories.DcQeso6G.png" alt="Ensemble of 100 3D Lorenz trajectories integrated from random initial conditions" decoding="async" /><figcaption class="post-figcaption">Ensemble of 100 Lorenz trajectories initialized uniformly in [-15, 15]^3 (red dots) converging onto the two-lobed attractor.</figcaption></figure>
+<figure class="post-figure post-gallery-item"><img src="/_app/immutable/assets/lorenz-predicted-rollout.DugxNc8f.png" alt="Comparison of true ODE integration versus autoregressive neural network rollout on the Lorenz attractor" decoding="async" /><figcaption class="post-figcaption">Autoregressive neural network rollouts (dashed) overlaid against reference ODE integration trajectories (solid) from held-out initial conditions (red dots).</figcaption></figure></div></figure>
+
+<h3 id="some-parting-remarks">Some parting remarks</h3>
+
+<p>Evaluating the surrogate autoregressively on held-out trajectories makes the limits of point-wise forecasting in chaotic systems concrete. Even with a single-step MSE of <span class="math-inline">0.0030</span> at <span class="math-inline">&Delta; t = 0.01<span class="math-rm"> s</span></span>, local residuals of order <span class="math-inline">&Vert;&delta;<sub>0</sub>&Vert; &asymp; 0.05</span> grow exponentially at the Lyapunov rate <span class="math-inline">&lambda;<sub>1</sub> &asymp; 0.91<span class="math-rm"> s</span><sup>-1</sup></span>. Within four to five seconds, the predicted trajectory switches lobes out of phase with the reference solution.</p>
+
+<p>Once point-wise phase lock is lost, the rollout still remains confined to the strange attractor rather than diverging to infinity. Picking <span class="math-inline">&Delta; t</span> in a learned flow map is a trade-off between curvature and rollout length: coarse steps blur the saddle region, while ultra-fine steps force the network toward an identity map whose biases accumulate over twice as many passes.</p>
+
+<p><em>2023 postscript: Two years later, I revisited the Lorenz system using sparse dictionary regression (<code>PySINDy</code> with <code>SR3</code>). When the true governing equations sit inside a polynomial library and derivatives are denoised carefully, sparse regression recovers the exact three-term ODEs; in partially-observed atmospheric boundary layers without closed-form 3D closure, neural and tree surrogates remain much more forgiving.</em></p><!-- HTML_TAG_END --></div> <hr class="post-divider svelte-18877gp"> <nav class="post-continuation svelte-18877gp" aria-label="Continue reading"><div class="adjacent-grid svelte-18877gp"><a href="/posts/low-resource-transformer-translation-pidgin" class="adjacent-card svelte-18877gp"><span class="adjacent-dir svelte-18877gp">← Earlier Essay · Apr 2021</span> <span class="adjacent-title svelte-18877gp">Training a Low-Resource Transformer on Nigerian Pidgin</span></a> <a href="/posts/macro-meteorological-boosted-trees-cn2" class="adjacent-card adjacent-card-right svelte-18877gp"><span class="adjacent-dir svelte-18877gp">Newer Essay · Sep 2021 →</span> <span class="adjacent-title svelte-18877gp">Residual-Corrected Macro-Meteorological Models for Optical Turbulence</span></a></div> <div class="related-block svelte-18877gp"><h2 class="related-heading svelte-18877gp" data-svelte-h="svelte-lsw02g">Related Essays</h2> <div class="related-grid svelte-18877gp"><a href="/posts/prototype-collapse-and-custom-vjp-routing-jax" class="related-card svelte-18877gp"><span class="related-meta svelte-18877gp">Nov 2025 · 4 min read</span> <span class="related-title svelte-18877gp">Preventing Prototype Collapse in Differentiable Routing Trees with Custom VJPs</span> </a><a href="/posts/pointwise-iid-routing-and-exemplar-projection-flax-nnx" class="related-card svelte-18877gp"><span class="related-meta svelte-18877gp">Nov 2026 · 6 min read</span> <span class="related-title svelte-18877gp">Pointwise i.i.d. Prototype Trees and Streaming Exemplar Projection in Flax NNX</span> </a></div></div></nav> <hr class="post-divider svelte-18877gp"> <footer class="post-footer svelte-18877gp"><a class="action-btn svelte-99r3ih" href="/posts"><svg class="btn-glyph btn-glyph-back svelte-99r3ih" viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true"><path d="M12.5 8H3.5M7.25 4.25L3.5 8L7.25 11.75" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg> <span class="btn-label svelte-99r3ih">All Posts</span>  </a> <a class="action-btn svelte-99r3ih" href="/#banner"> <span class="btn-label svelte-99r3ih">Back to Portfolio</span> <svg class="btn-glyph btn-glyph-int svelte-99r3ih" viewBox="0 0 16 16" width="13" height="13" fill="none" aria-hidden="true"><path d="M3.5 8H12.5M8.75 4.25L12.5 8L8.75 11.75" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"></path></svg> </a></footer></div> </article></main> <footer class="bg-gray-800 text-gray-400 text-base"><div class="flex justify-center items-center">Made with
+		<a href="https://kit.svelte.dev/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center" data-svelte-h="svelte-o3sfmk"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/svelte/svelte-original.svg" alt="" aria-hidden="true" width="24" height="24" class="footer-icon" loading="lazy"> <span>SvelteKit</span></a>
+		 by 
+		<a href="https://github.com/cdjellen" target="_blank" rel="noopener noreferrer">Christopher Jellen</a></div></footer> 
+			
+			<script>
+				{
+					__sveltekit_19f5wbd = {
+						base: new URL("..", location).pathname.slice(0, -1)
+					};
+
+					const element = document.currentScript.parentElement;
+
+					Promise.all([
+						import("../_app/immutable/entry/start.C7u82zpU.js"),
+						import("../_app/immutable/entry/app.CUvUR1gC.js")
+					]).then(([kit, app]) => {
+						kit.start(app, element, {
+							node_ids: [0, 4],
+							data: [{type:"data",data:{showPostsNav:true},uses:{}},(function(a,b,c,d){a.src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg";a.alt="Python";b.src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/numpy/numpy-original.svg";b.alt="NumPy";c.src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2048%2048%22%20role%3D%22img%22%20aria-label%3D%22Pandas%22%3E%0A%20%20%3Crect%20x%3D%228%22%20y%3D%2210%22%20width%3D%225.5%22%20height%3D%2228%22%20rx%3D%221.5%22%20fill%3D%22%23e2e8f0%22%2F%3E%0A%20%20%3Crect%20x%3D%2217%22%20y%3D%226%22%20width%3D%225.5%22%20height%3D%2212%22%20rx%3D%221.5%22%20fill%3D%22%23e2e8f0%22%2F%3E%0A%20%20%3Crect%20x%3D%2217%22%20y%3D%2221%22%20width%3D%225.5%22%20height%3D%225.5%22%20rx%3D%221.2%22%20fill%3D%22%23ffca00%22%2F%3E%0A%20%20%3Crect%20x%3D%2217%22%20y%3D%2230%22%20width%3D%225.5%22%20height%3D%2212%22%20rx%3D%221.5%22%20fill%3D%22%23e2e8f0%22%2F%3E%0A%20%20%3Crect%20x%3D%2226%22%20y%3D%226%22%20width%3D%225.5%22%20height%3D%2212%22%20rx%3D%221.5%22%20fill%3D%22%23e2e8f0%22%2F%3E%0A%20%20%3Crect%20x%3D%2226%22%20y%3D%2221%22%20width%3D%225.5%22%20height%3D%225.5%22%20rx%3D%221.2%22%20fill%3D%22%23e70488%22%2F%3E%0A%20%20%3Crect%20x%3D%2226%22%20y%3D%2230%22%20width%3D%225.5%22%20height%3D%2212%22%20rx%3D%221.5%22%20fill%3D%22%23e2e8f0%22%2F%3E%0A%20%20%3Crect%20x%3D%2235%22%20y%3D%2210%22%20width%3D%225.5%22%20height%3D%2228%22%20rx%3D%221.5%22%20fill%3D%22%23e2e8f0%22%2F%3E%0A%3C%2Fsvg%3E";c.alt="Pandas";d.src="data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2096%2048%22%20role%3D%22img%22%20aria-label%3D%22JAX%22%3E%0A%20%20%3Crect%20x%3D%222%22%20y%3D%224%22%20width%3D%2292%22%20height%3D%2240%22%20rx%3D%228%22%20fill%3D%22%23181c27%22%20stroke%3D%22%235e97f6%22%20stroke-width%3D%222%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%2216%22%20cy%3D%2216%22%20r%3D%224%22%20fill%3D%22%239c27b0%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%2216%22%20cy%3D%2224%22%20r%3D%224%22%20fill%3D%22%2326a69a%22%2F%3E%0A%20%20%3Ccircle%20cx%3D%2216%22%20cy%3D%2232%22%20r%3D%224%22%20fill%3D%22%235e97f6%22%2F%3E%0A%20%20%3Ctext%20x%3D%2255%22%20y%3D%2231%22%20text-anchor%3D%22middle%22%20font-family%3D%22ui-sans-serif%2C%20system-ui%2C%20-apple-system%2C%20Segoe%20UI%2C%20Roboto%2C%20sans-serif%22%20font-size%3D%2221%22%20font-weight%3D%22800%22%20letter-spacing%3D%221.5%22%20fill%3D%22%23f8fafc%22%3EJAX%3C%2Ftext%3E%0A%3C%2Fsvg%3E";d.alt="JAX";return {type:"data",data:{post:{slug:"lorenz-attractor-time-step-neural-forecasting",title:"Time-Step Sensitivity When Forecasting the Lorenz Attractor",date:"2021-04-27",updated:"2026-12-25",year:2021,published:true,featured:false,description:"Integrating the chaotic Lorenz system across variable step sizes and evaluating one-step neural state-transition surrogates under Lyapunov divergence.",image:"/_app/immutable/assets/lorenz-ensemble-trajectories.DcQeso6G.png",imageAlt:"Phase-space ensemble trajectories on the chaotic Lorenz attractor.",readingTimeMinutes:4,tags:["dynamical-systems","chaos","deep-learning","python"],badges:[a,b],html:"\u003Cp>When training a neural network to forecast a dynamical system, single-step validation loss is often used as the primary metric. In a chaotic system such as the Lorenz attractor, however, a low single-step error does not guarantee a useful multi-step forecast; once predictions are fed back autoregressively, small local errors grow exponentially. A model that maps \u003Cspan class=\"math-inline\">\u003Cstrong class=\"math-bf\">x\u003C/strong>\u003Csub>t\u003C/sub>\u003C/span> to \u003Cspan class=\"math-inline\">\u003Cstrong class=\"math-bf\">x\u003C/strong>\u003Csub>t + &Delta; t\u003C/sub>\u003C/span> with a single-step MSE below \u003Cspan class=\"math-inline\">0.003\u003C/span> will still diverge from the true trajectory within a few Lyapunov times.\u003C/p>\n\n\u003Cp>In order to study how the integration time-step \u003Cspan class=\"math-inline\">&Delta; t\u003C/span> affects that divergence, I generated ensembles of trajectories from the Lorenz equations using \u003Ccode>scipy.integrate.odeint\u003C/code>, and trained feed-forward neural networks with composite radial-basis and sigmoidal activation layers to approximate the flow map across several step sizes.\u003C/p>\n\n\u003Ch3 id=\"integrating-the-lorenz-equations\">Integrating the Lorenz equations\u003C/h3>\n\n\u003Cp>The Lorenz (1963) system models simplified atmospheric convection through three coupled ordinary differential equations parameterized by the Prandtl number \u003Cspan class=\"math-inline\">&sigma; = 10\u003C/span>, the Rayleigh number \u003Cspan class=\"math-inline\">&rho; = 28\u003C/span>, and the geometric aspect ratio \u003Cspan class=\"math-inline\">&beta; = 8/3\u003C/span>:\u003C/p>\n\n\u003Cdiv class=\"math-display\" role=\"math\">\u003Cspan class=\"math-frac\">\u003Cspan class=\"math-num\">dx\u003C/span>\u003Cspan class=\"math-den\">dt\u003C/span>\u003C/span> = &sigma; (y - x), \u003Cspan class=\"math-space-lg\">\u003C/span> \u003Cspan class=\"math-frac\">\u003Cspan class=\"math-num\">dy\u003C/span>\u003Cspan class=\"math-den\">dt\u003C/span>\u003C/span> = x(&rho; - z) - y, \u003Cspan class=\"math-space-lg\">\u003C/span> \u003Cspan class=\"math-frac\">\u003Cspan class=\"math-num\">dz\u003C/span>\u003Cspan class=\"math-den\">dt\u003C/span>\u003C/span> = xy - &beta; z\u003C/div>\n\n\u003Cp>Two unstable fixed points sit at \u003Cspan class=\"math-inline\">(&plusmn; 8.485, &plusmn; 8.485, 27)\u003C/span> inside a strange attractor whose maximal Lyapunov exponent is \u003Cspan class=\"math-inline\">&lambda;\u003Csub>1\u003C/sub> &asymp; 0.9056\u003Cspan class=\"math-rm\"> s\u003C/span>\u003Csup>-1\u003C/sup>\u003C/span>. Any discrepancy \u003Cspan class=\"math-inline\">&delta;\u003Csub>0\u003C/sub>\u003C/span> between a true state and a model prediction grows on average as \u003Cspan class=\"math-inline\">&Vert;&delta;(t)&Vert; &sim; &Vert;&delta;\u003Csub>0\u003C/sub>&Vert;&#8239; e\u003Csup>&lambda;\u003Csub>1\u003C/sub> t\u003C/sup>\u003C/span>; at the same time, vector-field divergence is strictly negative at \u003Cspan class=\"math-inline\">&nabla; &middot; \u003Cstrong class=\"math-bf\">f\u003C/strong> = -13.67\u003C/span>, so phase-space volumes contract rapidly onto a thin manifold of Kaplan-Yorke dimension \u003Cspan class=\"math-inline\">D\u003Csub>KY\u003C/sub> &asymp; 2.06\u003C/span>.\u003C/p>\n\n\u003Ch4 id=\"generating-training-trajectories\">Generating training trajectories\u003C/h4>\n\n\u003Cp>To sample both the initial transient approach and the two-lobed manifold itself, I integrated \u003Cspan class=\"math-inline\">N = 100\u003C/span> trajectories from uniform random initial conditions in \u003Cspan class=\"math-inline\">[-15, 15]\u003Csup>3\u003C/sup>\u003C/span> over \u003Cspan class=\"math-inline\">t &isin; [0, 8]\u003C/span> seconds at step size \u003Cspan class=\"math-inline\">&Delta; t = 0.01\u003Cspan class=\"math-rm\"> s\u003C/span>\u003C/span>. Slicing each trajectory into adjacent state vectors \u003Cspan class=\"math-inline\">(\u003Cstrong class=\"math-bf\">x\u003C/strong>\u003Csub>t\u003C/sub>, \u003Cstrong class=\"math-bf\">x\u003C/strong>\u003Csub>t + &Delta; t\u003C/sub>)\u003C/span> yields a supervised training set for the discrete flow map \u003Cspan class=\"math-inline\">&Phi;\u003Csub>&Delta; t\u003C/sub>: \u003Cspan class=\"math-bb\">&#8477;\u003C/span>\u003Csup>3\u003C/sup> &rarr; \u003Cspan class=\"math-bb\">&#8477;\u003C/span>\u003Csup>3\u003C/sup>\u003C/span>.\u003C/p>\n\n\u003Cdiv class=\"code-block-shell\">\u003Cdiv class=\"code-block-bar\">\u003Cspan class=\"code-lang\">Python\u003C/span>\u003Cbutton type=\"button\" class=\"code-copy-btn\" data-copy-code aria-label=\"Copy Python code\">Copy\u003C/button>\u003C/div>\u003Cpre data-language=\"python\">\u003Ccode class=\"language-python\">\u003Cspan class=\"tok-kw\">import\u003C/span> numpy \u003Cspan class=\"tok-kw\">as\u003C/span> np\n\u003Cspan class=\"tok-kw\">from\u003C/span> scipy \u003Cspan class=\"tok-kw\">import\u003C/span> integrate\n\n\n\u003Cspan class=\"tok-kw\">def\u003C/span> \u003Cspan class=\"tok-fn\">lorenz_deriv\u003C/span>(\n    state: \u003Cspan class=\"tok-typ\">tuple\u003C/span>[\u003Cspan class=\"tok-typ\">float\u003C/span>, \u003Cspan class=\"tok-typ\">float\u003C/span>, \u003Cspan class=\"tok-typ\">float\u003C/span>],\n    t: \u003Cspan class=\"tok-typ\">float\u003C/span>,\n    sigma: \u003Cspan class=\"tok-typ\">float\u003C/span> = \u003Cspan class=\"tok-num\">10.0\u003C/span>,\n    beta: \u003Cspan class=\"tok-typ\">float\u003C/span> = \u003Cspan class=\"tok-num\">8.0\u003C/span> / \u003Cspan class=\"tok-num\">3.0\u003C/span>,\n    rho: \u003Cspan class=\"tok-typ\">float\u003C/span> = \u003Cspan class=\"tok-num\">28.0\u003C/span>,\n) -&gt; \u003Cspan class=\"tok-typ\">list\u003C/span>[\u003Cspan class=\"tok-typ\">float\u003C/span>]:\n    x, y, z = state\n    \u003Cspan class=\"tok-kw\">return\u003C/span> [sigma * (y - x), x * (rho - z) - y, x * y - beta * z]\n\n\n\u003Cspan class=\"tok-kw\">def\u003C/span> \u003Cspan class=\"tok-fn\">generate_lorenz_dataset\u003C/span>(\n    n_trajectories: \u003Cspan class=\"tok-typ\">int\u003C/span> = \u003Cspan class=\"tok-num\">100\u003C/span>, dt: \u003Cspan class=\"tok-typ\">float\u003C/span> = \u003Cspan class=\"tok-num\">0.01\u003C/span>, t_max: \u003Cspan class=\"tok-typ\">float\u003C/span> = \u003Cspan class=\"tok-num\">8.0\u003C/span>, seed: \u003Cspan class=\"tok-typ\">int\u003C/span> = \u003Cspan class=\"tok-num\">123\u003C/span>\n) -&gt; \u003Cspan class=\"tok-typ\">tuple\u003C/span>[np.ndarray, np.ndarray]:\n    rng = np.random.\u003Cspan class=\"tok-fn\">default_rng\u003C/span>(seed)\n    t_grid = np.\u003Cspan class=\"tok-fn\">arange\u003C/span>(\u003Cspan class=\"tok-num\">0.0\u003C/span>, t_max, dt)\n    x0_ensemble = \u003Cspan class=\"tok-num\">30.0\u003C/span> * (rng.\u003Cspan class=\"tok-fn\">random\u003C/span>((n_trajectories, \u003Cspan class=\"tok-num\">3\u003C/span>)) - \u003Cspan class=\"tok-num\">0.5\u003C/span>)\n    trajectories = np.\u003Cspan class=\"tok-fn\">asarray\u003C/span>(\n        [integrate.\u003Cspan class=\"tok-fn\">odeint\u003C/span>(lorenz_deriv, x0, t_grid) \u003Cspan class=\"tok-kw\">for\u003C/span> x0 \u003Cspan class=\"tok-kw\">in\u003C/span> x0_ensemble]\n    )\n    inputs = trajectories[:, :-\u003Cspan class=\"tok-num\">1\u003C/span>, :].\u003Cspan class=\"tok-fn\">reshape\u003C/span>(-\u003Cspan class=\"tok-num\">1\u003C/span>, \u003Cspan class=\"tok-num\">3\u003C/span>)\n    targets = trajectories[:, \u003Cspan class=\"tok-num\">1\u003C/span>:, :].\u003Cspan class=\"tok-fn\">reshape\u003C/span>(-\u003Cspan class=\"tok-num\">1\u003C/span>, \u003Cspan class=\"tok-num\">3\u003C/span>)\n    \u003Cspan class=\"tok-kw\">return\u003C/span> inputs, targets\u003C/code>\u003C/pre>\u003C/div>\n\n\u003Cp>Across 100 trajectories of 800 steps each, this setup yields 79,900 transition pairs \u003Cspan class=\"math-inline\">(\u003Cstrong class=\"math-bf\">x\u003C/strong>\u003Csub>t\u003C/sub>, \u003Cstrong class=\"math-bf\">x\u003C/strong>\u003Csub>t+&Delta; t\u003C/sub>)\u003C/span>. I repeated the integration across \u003Cspan class=\"math-inline\">&Delta; t &isin; {0.005, 0.01, 0.025, 0.05}\u003Cspan class=\"math-rm\"> s\u003C/span>\u003C/span> to isolate how step size shapes multi-step rollout error.\u003C/p>\n\n\u003Cfigure class=\"post-figure post-artifact-figure\">\u003Ciframe id=\"artifact-lorenz-attractor-time-step-neural-forecasting---lorenz-interactive-html\" data-artifact-id=\"lorenz-attractor-time-step-neural-forecasting---lorenz-interactive-html\" class=\"post-artifact-iframe\" title=\"Interactive Lorenz Attractor Step-Size and Perturbation Explorer\" sandbox=\"allow-scripts\" style=\"height: 360px;\" srcdoc=\"&lt;!doctype html&gt;\n&lt;html lang=&quot;en&quot;&gt;\n\t&lt;head&gt;\n\t\t&lt;meta charset=&quot;utf-8&quot; /&gt;\n\t\t&lt;style&gt;\n\t\t\t.widget {\n\t\t\t\tbackground: var(--bg-elevated);\n\t\t\t\tborder: 1px solid var(--border);\n\t\t\t\tborder-radius: 10px;\n\t\t\t\tpadding: 16px 18px;\n\t\t\t\tfont-family: var(--font-sans);\n\t\t\t\tcolor: var(--text);\n\t\t\t}\n\t\t\t.controls {\n\t\t\t\tdisplay: grid;\n\t\t\t\tgrid-template-columns: repeat(auto-fit, minmax(210px, 1fr));\n\t\t\t\tgap: 14px;\n\t\t\t\tmargin-bottom: 10px;\n\t\t\t}\n\t\t\t.control label {\n\t\t\t\tdisplay: flex;\n\t\t\t\tjustify-content: space-between;\n\t\t\t\tfont-size: 13px;\n\t\t\t\tcolor: var(--text-muted);\n\t\t\t\tmargin-bottom: 4px;\n\t\t\t}\n\t\t\t.control input[type='range'] {\n\t\t\t\twidth: 100%;\n\t\t\t\taccent-color: var(--accent);\n\t\t\t}\n\t\t\t.legend {\n\t\t\t\tdisplay: flex;\n\t\t\t\tflex-wrap: wrap;\n\t\t\t\tgap: 16px;\n\t\t\t\tfont-size: 12px;\n\t\t\t\tcolor: var(--text-muted);\n\t\t\t\tmargin-bottom: 8px;\n\t\t\t}\n\t\t\t.legend-item {\n\t\t\t\tdisplay: inline-flex;\n\t\t\t\talign-items: center;\n\t\t\t\tgap: 7px;\n\t\t\t}\n\t\t\t.swatch-ref {\n\t\t\t\twidth: 18px;\n\t\t\t\theight: 2.5px;\n\t\t\t\tbackground: var(--accent);\n\t\t\t\tdisplay: inline-block;\n\t\t\t}\n\t\t\t.swatch-pert {\n\t\t\t\twidth: 18px;\n\t\t\t\tborder-top: 2.5px dashed #f97316;\n\t\t\t\tdisplay: inline-block;\n\t\t\t}\n\t\t\tsvg {\n\t\t\t\twidth: 100%;\n\t\t\t\theight: 224px;\n\t\t\t\tdisplay: block;\n\t\t\t\tbackground: var(--bg);\n\t\t\t\tborder: 1px solid var(--border);\n\t\t\t\tborder-radius: 8px;\n\t\t\t}\n\t\t\t.footer {\n\t\t\t\tdisplay: flex;\n\t\t\t\tflex-wrap: wrap;\n\t\t\t\tjustify-content: space-between;\n\t\t\t\tgap: 8px;\n\t\t\t\tfont-size: 12px;\n\t\t\t\tcolor: var(--text-muted);\n\t\t\t\tmargin-top: 8px;\n\t\t\t\tfont-family: var(--font-mono);\n\t\t\t}\n\t\t&lt;/style&gt;\n\t&lt;style&gt;\n:root {\n\t--surface-section: #222222;\n\t--surface-card: #2f323f;\n\t--surface-code: #161922;\n\t--bg: #161922;\n\t--bg-elevated: #1e2230;\n\t--border: rgba(148, 163, 184, 0.24);\n\t--text: #f1f5f9;\n\t--text-primary: #f1f5f9;\n\t--text-muted: #cbd5e1;\n\t--accent: #60a5fa;\n\t--accent-blue: #60a5fa;\n\t--accent-cta: #007bff;\n\t--font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, &quot;Segoe UI&quot;, Roboto, sans-serif;\n\t--font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, &quot;Liberation Mono&quot;, &quot;Courier New&quot;, monospace;\n\tcolor-scheme: dark;\n}\nhtml, body {\n\tmargin: 0;\n\tpadding: 0;\n\theight: auto;\n\toverflow: hidden;\n\tbackground-color: transparent;\n\tcolor: var(--text-primary);\n\tfont-family: var(--font-sans);\n}\n&lt;/style&gt;\n&lt;script&gt;\n(function() {\n\tvar id = &quot;lorenz-attractor-time-step-neural-forecasting---lorenz-interactive-html&quot;;\n\tfunction reportHeight() {\n\t\tvar target = document.body &amp;&amp; document.body.firstElementChild ? document.body.firstElementChild : document.body;\n\t\tif (!target) return;\n\t\tvar h = Math.ceil(target.getBoundingClientRect().height);\n\t\tif (h &gt; 0 &amp;&amp; window.parent) {\n\t\t\twindow.parent.postMessage({ type: 'cjellen:artifact-resize', id: id, height: h }, '*');\n\t\t}\n\t}\n\twindow.addEventListener('load', function() {\n\t\treportHeight();\n\t\tif (typeof ResizeObserver !== 'undefined') {\n\t\t\tvar ro = new ResizeObserver(reportHeight);\n\t\t\tro.observe(document.documentElement);\n\t\t\tif (document.body &amp;&amp; document.body.firstElementChild) {\n\t\t\t\tro.observe(document.body.firstElementChild);\n\t\t\t}\n\t\t}\n\t});\n\twindow.addEventListener('message', function(ev) {\n\t\tif (ev &amp;&amp; ev.data &amp;&amp; ev.data.type === 'cjellen:request-height') {\n\t\t\treportHeight();\n\t\t}\n\t});\n\tsetTimeout(reportHeight, 50);\n\tsetTimeout(reportHeight, 250);\n\tsetTimeout(reportHeight, 750);\n})();\n&lt;/script&gt;&lt;/head&gt;\n\t&lt;body&gt;\n\t\t&lt;div class=&quot;widget&quot;&gt;\n\t\t\t&lt;div class=&quot;controls&quot;&gt;\n\t\t\t\t&lt;div class=&quot;control&quot;&gt;\n\t\t\t\t\t&lt;label&gt;\n\t\t\t\t\t\t&lt;span&gt;Rollout Step Size (dt)&lt;/span&gt;\n\t\t\t\t\t\t&lt;strong id=&quot;dt-label&quot;&gt;0.010 s&lt;/strong&gt;\n\t\t\t\t\t&lt;/label&gt;\n\t\t\t\t\t&lt;input id=&quot;dt&quot; type=&quot;range&quot; min=&quot;0.005&quot; max=&quot;0.050&quot; step=&quot;0.005&quot; value=&quot;0.010&quot; /&gt;\n\t\t\t\t&lt;/div&gt;\n\t\t\t\t&lt;div class=&quot;control&quot;&gt;\n\t\t\t\t\t&lt;label&gt;\n\t\t\t\t\t\t&lt;span&gt;Initial Perturbation (dx_0)&lt;/span&gt;\n\t\t\t\t\t\t&lt;strong id=&quot;eps-label&quot;&gt;10^(-3.0)&lt;/strong&gt;\n\t\t\t\t\t&lt;/label&gt;\n\t\t\t\t\t&lt;input id=&quot;eps&quot; type=&quot;range&quot; min=&quot;-4&quot; max=&quot;-1&quot; step=&quot;0.5&quot; value=&quot;-3&quot; /&gt;\n\t\t\t\t&lt;/div&gt;\n\t\t\t&lt;/div&gt;\n\t\t\t&lt;div class=&quot;legend&quot;&gt;\n\t\t\t\t&lt;span class=&quot;legend-item&quot;\n\t\t\t\t\t&gt;&lt;span class=&quot;swatch-ref&quot;&gt;&lt;/span&gt;Reference RK4 (dt_ref = 0.001 s)&lt;/span\n\t\t\t\t&gt;\n\t\t\t\t&lt;span class=&quot;legend-item&quot;\n\t\t\t\t\t&gt;&lt;span class=&quot;swatch-pert&quot;&gt;&lt;/span&gt;Discretized &amp;amp; Perturbed Rollout (step dt,\n\t\t\t\t\t+dx_0)&lt;/span\n\t\t\t\t&gt;\n\t\t\t&lt;/div&gt;\n\t\t\t&lt;svg id=&quot;lorenz-svg&quot; viewBox=&quot;0 0 640 224&quot;&gt;&lt;/svg&gt;\n\t\t\t&lt;div class=&quot;footer&quot;&gt;\n\t\t\t\t&lt;span id=&quot;div-step&quot;&gt;Lobe separation (||delta|| &amp;gt; 5.0): --&lt;/span&gt;\n\t\t\t\t&lt;span id=&quot;final-err&quot;&gt;Terminal L2 separation (T = 8.0 s): --&lt;/span&gt;\n\t\t\t&lt;/div&gt;\n\t\t&lt;/div&gt;\n\t\t&lt;script&gt;\n\t\t\tconst dtInput = document.getElementById('dt');\n\t\t\tconst epsInput = document.getElementById('eps');\n\t\t\tconst svg = document.getElementById('lorenz-svg');\n\n\t\t\tfunction rk4Step(s, dt) {\n\t\t\t\tconst sigma = 10.0,\n\t\t\t\t\tbeta = 8.0 / 3.0,\n\t\t\t\t\trho = 28.0;\n\t\t\t\tconst f = ([x, y, z]) =&gt; [sigma * (y - x), x * (rho - z) - y, x * y - beta * z];\n\t\t\t\tconst k1 = f(s);\n\t\t\t\tconst k2 = f([s[0] + 0.5 * dt * k1[0], s[1] + 0.5 * dt * k1[1], s[2] + 0.5 * dt * k1[2]]);\n\t\t\t\tconst k3 = f([s[0] + 0.5 * dt * k2[0], s[1] + 0.5 * dt * k2[1], s[2] + 0.5 * dt * k2[2]]);\n\t\t\t\tconst k4 = f([s[0] + dt * k3[0], s[1] + dt * k3[1], s[2] + dt * k3[2]]);\n\t\t\t\treturn [\n\t\t\t\t\ts[0] + (dt / 6.0) * (k1[0] + 2 * k2[0] + 2 * k3[0] + k4[0]),\n\t\t\t\t\ts[1] + (dt / 6.0) * (k1[1] + 2 * k2[1] + 2 * k3[1] + k4[1]),\n\t\t\t\t\ts[2] + (dt / 6.0) * (k1[2] + 2 * k2[2] + 2 * k3[2] + k4[2])\n\t\t\t\t];\n\t\t\t}\n\n\t\t\t// Precompute fine reference trajectory once at dt_ref = 0.001 s over T = 8.0 s (8,001 points)\n\t\t\tconst TOTAL_T = 8.0;\n\t\t\tconst DT_REF = 0.001;\n\t\t\tconst REF_LEN = Math.round(TOTAL_T / DT_REF);\n\t\t\tconst refStates = new Array(REF_LEN + 1);\n\t\t\trefStates[0] = [-8.0, 8.0, 27.0];\n\t\t\tfor (let i = 0; i &lt; REF_LEN; i++) {\n\t\t\t\trefStates[i + 1] = rk4Step(refStates[i], DT_REF);\n\t\t\t}\n\n\t\t\tfunction render() {\n\t\t\t\tconst dt = Number(dtInput.value);\n\t\t\t\tconst epsExp = Number(epsInput.value);\n\t\t\t\tconst eps = Math.pow(10, epsExp);\n\t\t\t\tdocument.getElementById('dt-label').textContent =\n\t\t\t\t\t`${dt.toFixed(3)} s (${Math.round(TOTAL_T / dt)} steps)`;\n\t\t\t\tdocument.getElementById('eps-label').textContent = `10^(${epsExp.toFixed(1)})`;\n\n\t\t\t\tconst xScale = (t) =&gt; 46 + (t / TOTAL_T) * 574;\n\t\t\t\tconst yScale = (xVal) =&gt; 106 - xVal * 3.8;\n\n\t\t\t\tconst ptsRef = [];\n\t\t\t\tfor (let k = 0; k &lt;= REF_LEN; k += 10) {\n\t\t\t\t\tconst t = k * DT_REF;\n\t\t\t\t\tptsRef.push(`${xScale(t).toFixed(1)},${yScale(refStates[k][0]).toFixed(1)}`);\n\t\t\t\t}\n\n\t\t\t\tconst steps = Math.round(TOTAL_T / dt);\n\t\t\t\tlet b = [-8.0 + eps, 8.0, 27.0];\n\t\t\t\tconst ptsPert = [];\n\t\t\t\tlet divergeTime = null;\n\t\t\t\tlet divergeStep = null;\n\n\t\t\t\tfor (let i = 0; i &lt;= steps; i++) {\n\t\t\t\t\tconst t = Math.min(TOTAL_T, i * dt);\n\t\t\t\t\tconst refIdx = Math.min(REF_LEN, Math.round(t / DT_REF));\n\t\t\t\t\tconst a = refStates[refIdx];\n\t\t\t\t\tptsPert.push(`${xScale(t).toFixed(1)},${yScale(b[0]).toFixed(1)}`);\n\t\t\t\t\tconst dist = Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);\n\t\t\t\t\tif (divergeTime === null &amp;&amp; dist &gt; 5.0) {\n\t\t\t\t\t\tdivergeTime = t;\n\t\t\t\t\t\tdivergeStep = i;\n\t\t\t\t\t}\n\t\t\t\t\tif (i &lt; steps) b = rk4Step(b, dt);\n\t\t\t\t}\n\n\t\t\t\tconst finalA = refStates[REF_LEN];\n\t\t\t\tconst finalDist = Math.hypot(finalA[0] - b[0], finalA[1] - b[1], finalA[2] - b[2]);\n\t\t\t\tdocument.getElementById('div-step').textContent =\n\t\t\t\t\tdivergeTime !== null\n\t\t\t\t\t\t? `Horizon before ||delta|| &gt; 5.0: ${divergeTime.toFixed(2)} s (${divergeStep} steps)`\n\t\t\t\t\t\t: `Horizon before ||delta|| &gt; 5.0: &gt; 8.00 s`;\n\t\t\t\tdocument.getElementById('final-err').textContent =\n\t\t\t\t\t`Terminal L2 separation (T = 8.0 s): ${finalDist.toFixed(2)}`;\n\n\t\t\t\tconst divMarker =\n\t\t\t\t\tdivergeTime !== null\n\t\t\t\t\t\t? `&lt;line x1=&quot;${xScale(divergeTime).toFixed(1)}&quot; y1=&quot;16&quot; x2=&quot;${xScale(divergeTime).toFixed(1)}&quot; y2=&quot;196&quot; stroke=&quot;#f97316&quot; stroke-opacity=&quot;0.55&quot; stroke-dasharray=&quot;3,3&quot;/&gt;\n\t\t\t\t\t\t   &lt;text x=&quot;${Math.min(570, xScale(divergeTime) + 6).toFixed(1)}&quot; y=&quot;28&quot; font-size=&quot;10.5&quot; font-family=&quot;var(--font-mono)&quot; fill=&quot;#fb923c&quot;&gt;||δ|| &amp;gt; 5 at ${divergeTime.toFixed(2)}s&lt;/text&gt;`\n\t\t\t\t\t\t: '';\n\n\t\t\t\tsvg.innerHTML = `\n\t\t\t\t\t&lt;line x1=&quot;46&quot; y1=&quot;${yScale(20).toFixed(1)}&quot; x2=&quot;620&quot; y2=&quot;${yScale(20).toFixed(1)}&quot; stroke=&quot;currentColor&quot; stroke-opacity=&quot;0.09&quot;/&gt;\n\t\t\t\t\t&lt;line x1=&quot;46&quot; y1=&quot;${yScale(0).toFixed(1)}&quot; x2=&quot;620&quot; y2=&quot;${yScale(0).toFixed(1)}&quot; stroke=&quot;currentColor&quot; stroke-opacity=&quot;0.24&quot; stroke-dasharray=&quot;4,4&quot;/&gt;\n\t\t\t\t\t&lt;line x1=&quot;46&quot; y1=&quot;${yScale(-20).toFixed(1)}&quot; x2=&quot;620&quot; y2=&quot;${yScale(-20).toFixed(1)}&quot; stroke=&quot;currentColor&quot; stroke-opacity=&quot;0.09&quot;/&gt;\n\t\t\t\t\t&lt;text x=&quot;38&quot; y=&quot;${(yScale(20) + 4).toFixed(1)}&quot; text-anchor=&quot;end&quot; font-size=&quot;10.5&quot; fill=&quot;currentColor&quot; opacity=&quot;0.6&quot;&gt;+20&lt;/text&gt;\n\t\t\t\t\t&lt;text x=&quot;38&quot; y=&quot;${(yScale(0) + 4).toFixed(1)}&quot; text-anchor=&quot;end&quot; font-size=&quot;10.5&quot; fill=&quot;currentColor&quot; opacity=&quot;0.6&quot;&gt;0&lt;/text&gt;\n\t\t\t\t\t&lt;text x=&quot;38&quot; y=&quot;${(yScale(-20) + 4).toFixed(1)}&quot; text-anchor=&quot;end&quot; font-size=&quot;10.5&quot; fill=&quot;currentColor&quot; opacity=&quot;0.6&quot;&gt;−20&lt;/text&gt;\n\t\t\t\t\t${divMarker}\n\t\t\t\t\t&lt;polyline fill=&quot;none&quot; stroke=&quot;var(--accent)&quot; stroke-width=&quot;2.2&quot; points=&quot;${ptsRef.join(' ')}&quot;/&gt;\n\t\t\t\t\t&lt;polyline fill=&quot;none&quot; stroke=&quot;#f97316&quot; stroke-width=&quot;2.1&quot; stroke-dasharray=&quot;5,3&quot; points=&quot;${ptsPert.join(' ')}&quot;/&gt;\n\t\t\t\t\t&lt;text x=&quot;46&quot; y=&quot;214&quot; font-size=&quot;10.5&quot; fill=&quot;currentColor&quot; opacity=&quot;0.65&quot;&gt;0 s&lt;/text&gt;\n\t\t\t\t\t&lt;text x=&quot;${xScale(2).toFixed(1)}&quot; y=&quot;214&quot; text-anchor=&quot;middle&quot; font-size=&quot;10.5&quot; fill=&quot;currentColor&quot; opacity=&quot;0.65&quot;&gt;2 s&lt;/text&gt;\n\t\t\t\t\t&lt;text x=&quot;${xScale(4).toFixed(1)}&quot; y=&quot;214&quot; text-anchor=&quot;middle&quot; font-size=&quot;10.5&quot; fill=&quot;currentColor&quot; opacity=&quot;0.65&quot;&gt;4 s&lt;/text&gt;\n\t\t\t\t\t&lt;text x=&quot;${xScale(6).toFixed(1)}&quot; y=&quot;214&quot; text-anchor=&quot;middle&quot; font-size=&quot;10.5&quot; fill=&quot;currentColor&quot; opacity=&quot;0.65&quot;&gt;6 s&lt;/text&gt;\n\t\t\t\t\t&lt;text x=&quot;620&quot; y=&quot;214&quot; text-anchor=&quot;end&quot; font-size=&quot;10.5&quot; fill=&quot;currentColor&quot; opacity=&quot;0.65&quot;&gt;x(t) to 8.0 s&lt;/text&gt;\n\t\t\t\t`;\n\t\t\t}\n\n\t\t\tdtInput.addEventListener('input', render);\n\t\t\tepsInput.addEventListener('input', render);\n\t\t\trender();\n\t\t&lt;/script&gt;\n\t&lt;/body&gt;\n&lt;/html&gt;\n\">\u003C/iframe>\u003Cfigcaption class=\"post-figcaption\">Adjust the rollout time-step dt (0.005 s to 0.050 s) and initial perturbation dx_0 to compare discretized trajectories against a high-precision reference integration.\u003C/figcaption>\u003C/figure>\n\n\u003Ch3 id=\"approximating-the-flow-map\">Approximating the flow map\u003C/h3>\n\n\u003Cp>The Lorenz vector field combines linear damping terms (\u003Cspan class=\"math-inline\">-&sigma; x, -y, -&beta; z\u003C/span>) with bilinear cross-products (\u003Cspan class=\"math-inline\">-xz\u003C/span> and \u003Cspan class=\"math-inline\">xy\u003C/span>). A small single-activation multilayer perceptron often struggles to fit both the outer transient box and the saddle region near the \u003Cspan class=\"math-inline\">z\u003C/span>-axis at once.\u003C/p>\n\n\u003Ch4 id=\"composite-activation-layers\">Composite activation layers\u003C/h4>\n\n\u003Cp>Borrowing a radial-basis transfer pattern I had first used in MATLAB's system-identification toolbox, I stacked three 10-unit hidden layers (\u003Ccode>logsig\u003C/code>, \u003Ccode>radbas\u003C/code>, and linear projection) in Keras. That composite stack captures both local lobe curvature and global damping inside a 293-parameter budget.\u003C/p>\n\n\u003Cdiv class=\"code-block-shell\">\u003Cdiv class=\"code-block-bar\">\u003Cspan class=\"code-lang\">Python\u003C/span>\u003Cbutton type=\"button\" class=\"code-copy-btn\" data-copy-code aria-label=\"Copy Python code\">Copy\u003C/button>\u003C/div>\u003Cpre data-language=\"python\">\u003Ccode class=\"language-python\">\u003Cspan class=\"tok-kw\">import\u003C/span> tensorflow \u003Cspan class=\"tok-kw\">as\u003C/span> tf\n\u003Cspan class=\"tok-kw\">from\u003C/span> tensorflow.keras \u003Cspan class=\"tok-kw\">import\u003C/span> layers, models\n\n\n\u003Cspan class=\"tok-kw\">def\u003C/span> \u003Cspan class=\"tok-fn\">logsig\u003C/span>(n: tf.\u003Cspan class=\"tok-typ\">Tensor\u003C/span>) -&gt; tf.\u003Cspan class=\"tok-typ\">Tensor\u003C/span>:\n    \u003Cspan class=\"tok-kw\">return\u003C/span> \u003Cspan class=\"tok-num\">1.0\u003C/span> / (\u003Cspan class=\"tok-num\">1.0\u003C/span> + tf.\u003Cspan class=\"tok-fn\">exp\u003C/span>(-n))\n\n\n\u003Cspan class=\"tok-kw\">def\u003C/span> \u003Cspan class=\"tok-fn\">radbas\u003C/span>(n: tf.\u003Cspan class=\"tok-typ\">Tensor\u003C/span>) -&gt; tf.\u003Cspan class=\"tok-typ\">Tensor\u003C/span>:\n    \u003Cspan class=\"tok-kw\">return\u003C/span> tf.\u003Cspan class=\"tok-fn\">exp\u003C/span>(-tf.\u003Cspan class=\"tok-fn\">square\u003C/span>(n))\n\n\n\u003Cspan class=\"tok-kw\">def\u003C/span> \u003Cspan class=\"tok-fn\">build_lorenz_surrogate\u003C/span>(hidden_units: \u003Cspan class=\"tok-typ\">int\u003C/span> = \u003Cspan class=\"tok-num\">10\u003C/span>) -&gt; tf.keras.\u003Cspan class=\"tok-typ\">Model\u003C/span>:\n    model = models.\u003Cspan class=\"tok-typ\">Sequential\u003C/span>(\n        [\n            layers.\u003Cspan class=\"tok-typ\">Input\u003C/span>(shape=(\u003Cspan class=\"tok-num\">3\u003C/span>,)),\n            layers.\u003Cspan class=\"tok-typ\">Dense\u003C/span>(hidden_units, activation=logsig),\n            layers.\u003Cspan class=\"tok-typ\">Dense\u003C/span>(hidden_units, activation=radbas),\n            layers.\u003Cspan class=\"tok-typ\">Dense\u003C/span>(hidden_units, activation=\u003Cspan class=\"tok-str\">&quot;linear&quot;\u003C/span>),\n            layers.\u003Cspan class=\"tok-typ\">Dense\u003C/span>(\u003Cspan class=\"tok-num\">3\u003C/span>),\n        ]\n    )\n    model.\u003Cspan class=\"tok-fn\">compile\u003C/span>(optimizer=\u003Cspan class=\"tok-str\">&quot;adam&quot;\u003C/span>, loss=\u003Cspan class=\"tok-str\">&quot;mse&quot;\u003C/span>)\n    \u003Cspan class=\"tok-kw\">return\u003C/span> model\u003C/code>\u003C/pre>\u003C/div>\n\n\u003Cp>The Gaussian radial-basis units \u003Cspan class=\"math-inline\">\u003Cspan class=\"math-op\">exp\u003C/span>(-n\u003Csup>2\u003C/sup>)\u003C/span> carve out localized support around the two attractor wings, while the sigmoidal and linear layers handle broader contraction from the outer box. Over 1,000 training epochs at \u003Cspan class=\"math-inline\">&Delta; t = 0.01\u003Cspan class=\"math-rm\"> s\u003C/span>\u003C/span>, single-step MSE dropped from \u003Cspan class=\"math-inline\">122.77\u003C/span> in epoch 1 to \u003Cspan class=\"math-inline\">0.0042\u003C/span> by epoch 94, reaching \u003Cspan class=\"math-inline\">0.0030\u003C/span> by epoch 371.\u003C/p>\n\n\u003Ch4 id=\"multi-step-rollouts\">Multi-step rollouts\u003C/h4>\n\n\u003Cp>To test the learned flow map \u003Cspan class=\"math-inline\">\u003Cspan class=\"math-accent\">&Phi;&#x0302;\u003C/span>\u003Csub>&Delta; t\u003C/sub>\u003C/span> beyond one step, I closed the loop so each predicted state \u003Cspan class=\"math-inline\">\u003Cspan class=\"math-accent\">\u003Cstrong class=\"math-bf\">x\u003C/strong>&#x0302;\u003C/span>\u003Csub>k+1\u003C/sub> = \u003Cspan class=\"math-accent\">&Phi;&#x0302;\u003C/span>\u003Csub>&Delta; t\u003C/sub>(\u003Cspan class=\"math-accent\">\u003Cstrong class=\"math-bf\">x\u003C/strong>&#x0302;\u003C/span>\u003Csub>k\u003C/sub>)\u003C/span> feeds the next iteration. Comparing that rollout against \u003Ccode>odeint\u003C/code> from held-out initial conditions shows how quickly local errors compound.\u003C/p>\n\n\u003Cdiv class=\"code-block-shell\">\u003Cdiv class=\"code-block-bar\">\u003Cspan class=\"code-lang\">Python\u003C/span>\u003Cbutton type=\"button\" class=\"code-copy-btn\" data-copy-code aria-label=\"Copy Python code\">Copy\u003C/button>\u003C/div>\u003Cpre data-language=\"python\">\u003Ccode class=\"language-python\">\u003Cspan class=\"tok-kw\">def\u003C/span> \u003Cspan class=\"tok-fn\">rollout_surrogate\u003C/span>(\n    model: tf.keras.\u003Cspan class=\"tok-typ\">Model\u003C/span>, x0: np.ndarray, n_steps: \u003Cspan class=\"tok-typ\">int\u003C/span> = \u003Cspan class=\"tok-num\">800\u003C/span>\n) -&gt; np.ndarray:\n    trajectory = np.\u003Cspan class=\"tok-fn\">zeros\u003C/span>((n_steps, \u003Cspan class=\"tok-num\">3\u003C/span>), dtype=np.float32)\n    current_state = x0.\u003Cspan class=\"tok-fn\">astype\u003C/span>(np.float32).\u003Cspan class=\"tok-fn\">reshape\u003C/span>(\u003Cspan class=\"tok-num\">1\u003C/span>, \u003Cspan class=\"tok-num\">3\u003C/span>)\n    trajectory[\u003Cspan class=\"tok-num\">0\u003C/span>] = current_state[\u003Cspan class=\"tok-num\">0\u003C/span>]\n    \u003Cspan class=\"tok-kw\">for\u003C/span> step \u003Cspan class=\"tok-kw\">in\u003C/span> \u003Cspan class=\"tok-fn\">range\u003C/span>(\u003Cspan class=\"tok-num\">1\u003C/span>, n_steps):\n        current_state = model.\u003Cspan class=\"tok-fn\">predict\u003C/span>(current_state, verbose=\u003Cspan class=\"tok-num\">0\u003C/span>)\n        trajectory[step] = current_state[\u003Cspan class=\"tok-num\">0\u003C/span>]\n    \u003Cspan class=\"tok-kw\">return\u003C/span> trajectory\u003C/code>\u003C/pre>\u003C/div>\n\n\u003Cp>Not every step size behaves well in closed loop; choosing \u003Cspan class=\"math-inline\">&Delta; t\u003C/span> too small degrades a multi-step forecast almost as fast as choosing it too large. Comparing the four discretization regimes over a fixed \u003Cspan class=\"math-inline\">T = 8\u003Cspan class=\"math-rm\"> s\u003C/span>\u003C/span> window separates curvature error from error accumulation.\u003C/p>\n\n\u003Cdiv class=\"post-table-wrap\">\u003Ctable class=\"post-table\">\u003Cthead>\u003Ctr>\u003Cth style=\"text-align:left\">Step-Size Discretization\u003C/th>\u003Cth style=\"text-align:right\">Steps to \u003Cspan class=\"math-inline\">T = 8\u003Cspan class=\"math-rm\"> s\u003C/span>\u003C/span>\u003C/th>\u003Cth style=\"text-align:left\">Single-Step Flow Curvature\u003C/th>\u003Cth style=\"text-align:left\">Dominant Closed-Loop Rollout Behavior\u003C/th>\u003C/tr>\u003C/thead>\u003Ctbody>\u003Ctr>\u003Ctd style=\"text-align:left\">\u003Cstrong>Coarse (\u003Cspan class=\"math-inline\">&Delta; t = 0.05\u003Cspan class=\"math-rm\"> s\u003C/span>\u003C/span>)\u003C/strong>\u003C/td>\u003Ctd style=\"text-align:right\">\u003Cspan class=\"math-inline\">160\u003C/span>\u003C/td>\u003Ctd style=\"text-align:left\">Sharp nonlinear trajectory bend\u003C/td>\u003Ctd style=\"text-align:left\">Underfits across lobe-switching saddle\u003C/td>\u003C/tr>\u003Ctr>\u003Ctd style=\"text-align:left\">\u003Cstrong>Intermediate (\u003Cspan class=\"math-inline\">&Delta; t = 0.025\u003Cspan class=\"math-rm\"> s\u003C/span>\u003C/span>)\u003C/strong>\u003C/td>\u003Ctd style=\"text-align:right\">\u003Cspan class=\"math-inline\">320\u003C/span>\u003C/td>\u003Ctd style=\"text-align:left\">Moderate local curvature\u003C/td>\u003Ctd style=\"text-align:left\">Captures lobe geometry; earlier phase slip\u003C/td>\u003C/tr>\u003Ctr>\u003Ctd style=\"text-align:left\">\u003Cstrong>Balanced (\u003Cspan class=\"math-inline\">&Delta; t = 0.01\u003Cspan class=\"math-rm\"> s\u003C/span>\u003C/span>)\u003C/strong>\u003C/td>\u003Ctd style=\"text-align:right\">\u003Cspan class=\"math-inline\">800\u003C/span>\u003C/td>\u003Ctd style=\"text-align:left\">Smooth local state increment\u003C/td>\u003Ctd style=\"text-align:left\">Tracks phase 4 to 5 s; stays on attractor\u003C/td>\u003C/tr>\u003Ctr>\u003Ctd style=\"text-align:left\">\u003Cstrong>Over-fine (\u003Cspan class=\"math-inline\">&Delta; t = 0.005\u003Cspan class=\"math-rm\"> s\u003C/span>\u003C/span>)\u003C/strong>\u003C/td>\u003Ctd style=\"text-align:right\">\u003Cspan class=\"math-inline\">1,600\u003C/span>\u003C/td>\u003Ctd style=\"text-align:left\">Near-identity Euler step\u003C/td>\u003Ctd style=\"text-align:left\">Small step biases compound over 2x iterations\u003C/td>\u003C/tr>\u003C/tbody>\u003C/table>\u003C/div>\n\n\u003Cfigure class=\"post-gallery-container\">\u003Cdiv class=\"post-gallery\">\u003Cfigure class=\"post-figure post-gallery-item\">\u003Cimg src=\"/_app/immutable/assets/lorenz-ensemble-trajectories.DcQeso6G.png\" alt=\"Ensemble of 100 3D Lorenz trajectories integrated from random initial conditions\" decoding=\"async\" />\u003Cfigcaption class=\"post-figcaption\">Ensemble of 100 Lorenz trajectories initialized uniformly in [-15, 15]^3 (red dots) converging onto the two-lobed attractor.\u003C/figcaption>\u003C/figure>\n\u003Cfigure class=\"post-figure post-gallery-item\">\u003Cimg src=\"/_app/immutable/assets/lorenz-predicted-rollout.DugxNc8f.png\" alt=\"Comparison of true ODE integration versus autoregressive neural network rollout on the Lorenz attractor\" decoding=\"async\" />\u003Cfigcaption class=\"post-figcaption\">Autoregressive neural network rollouts (dashed) overlaid against reference ODE integration trajectories (solid) from held-out initial conditions (red dots).\u003C/figcaption>\u003C/figure>\u003C/div>\u003C/figure>\n\n\u003Ch3 id=\"some-parting-remarks\">Some parting remarks\u003C/h3>\n\n\u003Cp>Evaluating the surrogate autoregressively on held-out trajectories makes the limits of point-wise forecasting in chaotic systems concrete. Even with a single-step MSE of \u003Cspan class=\"math-inline\">0.0030\u003C/span> at \u003Cspan class=\"math-inline\">&Delta; t = 0.01\u003Cspan class=\"math-rm\"> s\u003C/span>\u003C/span>, local residuals of order \u003Cspan class=\"math-inline\">&Vert;&delta;\u003Csub>0\u003C/sub>&Vert; &asymp; 0.05\u003C/span> grow exponentially at the Lyapunov rate \u003Cspan class=\"math-inline\">&lambda;\u003Csub>1\u003C/sub> &asymp; 0.91\u003Cspan class=\"math-rm\"> s\u003C/span>\u003Csup>-1\u003C/sup>\u003C/span>. Within four to five seconds, the predicted trajectory switches lobes out of phase with the reference solution.\u003C/p>\n\n\u003Cp>Once point-wise phase lock is lost, the rollout still remains confined to the strange attractor rather than diverging to infinity. Picking \u003Cspan class=\"math-inline\">&Delta; t\u003C/span> in a learned flow map is a trade-off between curvature and rollout length: coarse steps blur the saddle region, while ultra-fine steps force the network toward an identity map whose biases accumulate over twice as many passes.\u003C/p>\n\n\u003Cp>\u003Cem>2023 postscript: Two years later, I revisited the Lorenz system using sparse dictionary regression (\u003Ccode>PySINDy\u003C/code> with \u003Ccode>SR3\u003C/code>). When the true governing equations sit inside a polynomial library and derivatives are denoised carefully, sparse regression recovers the exact three-term ODEs; in partially-observed atmospheric boundary layers without closed-form 3D closure, neural and tree surrogates remain much more forgiving.\u003C/em>\u003C/p>"},adjacent:{older:{slug:"low-resource-transformer-translation-pidgin",title:"Training a Low-Resource Transformer on Nigerian Pidgin",date:"2021-04-21",updated:"2026-12-25",year:2021,published:true,featured:false,description:"Scraping and verse-aligning a Nigerian Pidgin parallel corpus, sizing custom WordPiece subword vocabularies, and inspecting early Transformer cross-attention.",image:"/_app/immutable/assets/pidgin-attention-weights.Obk213re.png",imageAlt:"Epoch-5 Transformer cross-attention weight heatmap translating Nigerian Pidgin subwords to English.",readingTimeMinutes:4,tags:["nlp","machine-translation","transformers","python"],badges:[a,b,c]},newer:{slug:"macro-meteorological-boosted-trees-cn2",title:"Residual-Corrected Macro-Meteorological Models for Optical Turbulence",date:"2021-09-14",updated:"2026-12-25",year:2021,published:true,featured:false,description:"Evaluating classical Sadot-Kopeika and Wang macro-meteorological regressions over the Severn River and correcting their systematic bias with gradient-boosted trees.",image:"/_app/immutable/assets/hybrid-wang-predictions.BvwwbIHW.png",imageAlt:"Comparison of observed Log10 Cn2, baseline Wang model, and gradient-boosted hybrid predictions.",readingTimeMinutes:4,tags:["optics","turbulence","machine-learning","python"],badges:[a,c,b]},related:[{slug:"prototype-collapse-and-custom-vjp-routing-jax",title:"Preventing Prototype Collapse in Differentiable Routing Trees with Custom VJPs",date:"2025-11-30",updated:"2026-12-25",year:2025,published:true,featured:false,description:"Implementing array-indexed binary tree PyTrees and custom-VJP straight-through Softmax and Sinkhorn optimal-transport routing gates in JAX to prevent prototype collapse.",image:"/_app/immutable/assets/tree-leaf-utilization.YRVMoWoW.png",imageAlt:"Leaf arrival distribution across a 16-leaf depth-4 binary routing tree comparing uncoupled Softmax-STE collapse onto two leaves against balanced Sinkhorn OT-STE custom-VJP routing.",readingTimeMinutes:4,tags:["jax","deep-learning","machine-learning","python"],badges:[a,d,b]},{slug:"pointwise-iid-routing-and-exemplar-projection-flax-nnx",title:"Pointwise i.i.d. Prototype Trees and Streaming Exemplar Projection in Flax NNX",date:"2026-11-15",updated:"2026-12-25",year:2026,published:true,featured:true,description:"Eliminating batch-coupled Sinkhorn inference, background norm singularities, and off-manifold latent drift in differentiable prototype decision trees with JAX and Flax NNX.",image:"/_app/immutable/assets/cifar100_taxonomic_emergence.CS1u3fYw.png",imageAlt:"Unsupervised 20-superclass taxonomic emergence across depths h=1 to 8 on CIFAR-100 compared against a 500-trial fine-class permutation null.",readingTimeMinutes:6,tags:["jax","machine-learning","deep-learning","computer-vision","python"],badges:[a,d,b]}]}},uses:{params:["slug"]}}}({},{},{},{}))],
+							form: null,
+							error: null
+						});
+					});
+				}
+			</script>
+		</div>
+	</body>
+</html>
